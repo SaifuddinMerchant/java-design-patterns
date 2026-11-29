@@ -25,6 +25,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
       'Factory Method': 'Try again. Factory Method specializes creation and can return a new object on each call. It does not by itself keep a single shared instance.',
     },
   },
+  {
+    id: 'builder',
+    title: 'A configurable HTTP client request',
+    prompt: 'You need to assemble a complex request with many optional headers, a body, and a timeout. Callers should set only the parts they care about, in any order, and receive a complete immutable object at the end. Which pattern fits best?',
+    choices: ['Builder', 'Factory Method', 'Decorator'],
+    answer: 'Builder',
+    feedback: {
+      Builder: 'Correct. Builder supports incremental construction of a complex object. Callers configure step by step, then build() produces the finished request.',
+      'Factory Method': 'Try again. Factory Method specializes which product to create, usually in one call. It does not express multi-step configuration of optional parts.',
+      Decorator: 'Try again. Decorator wraps an existing object to add behavior. Here the need is assembling a new configured object, not layering responsibilities.',
+    },
+  },
 ]
 
 function shuffledQuestions() {
@@ -38,7 +50,7 @@ export function Practice() {
   return <section className="practice">
     <small className="badge">PUT IT INTO PRACTICE</small>
     <h2>Choose the pattern</h2>
-    <p>Try both scenarios. Your feedback appears as soon as you choose an answer.</p>
+    <p>Try all three scenarios. Your feedback appears as soon as you choose an answer.</p>
     {order.map((question, index) => {
       const answer = answers[question.id]
       return <article key={question.id}>
