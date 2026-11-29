@@ -99,7 +99,10 @@ export default function App() {
     <a className="skip" href="#main">Skip to content</a>
     <header>
       <a className="brand" href="#main"><b className="logo">p↗</b>pattern<span>lab</span><small>JAVA</small></a>
-      <nav aria-label="Main navigation"><a href="#main" onClick={() => setPage('patterns')}>Design patterns</a><button aria-current={page === 'practice' ? 'page' : undefined} onClick={() => { setPage('practice'); setMenu(false) }}>Practice</button></nav>
+      <nav aria-label="Main navigation">
+        <a href="#main" className={page === 'patterns' ? 'active' : ''} aria-current={page === 'patterns' ? 'page' : undefined} onClick={() => setPage('patterns')}>Design patterns</a>
+        <button className={page === 'practice' ? 'active' : ''} aria-current={page === 'practice' ? 'page' : undefined} onClick={() => { setPage('practice'); setMenu(false) }}>Practice</button>
+      </nav>
       <div className="header-end">
         <span>A little theory. A lot of doing.</span>
         <button onClick={() => setDark(!dark)} aria-label="Toggle color theme">{dark ? '☀' : '☾'}</button>

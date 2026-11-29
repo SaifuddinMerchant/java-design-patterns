@@ -48,44 +48,29 @@ export function fluentTraversal(state: IteratorState): string {
   if (current === null) {
     return [
       'Iterator<Track> it = playlist.iterator();',
-      '// Ready — call next() while hasNext()',
-      `// hasNext() → ${hasNext(state)}`,
+      'while (it.hasNext()) {',
+      '    Track track = it.next();',
+      '    // …',
+      '}',
+      `// hasNext() → ${hasNext(state)} — ready to enter the loop`,
     ].join('\n')
   }
   const visited = playlist.slice(0, state.nextIndex).map(track => track.title)
   return [
     'Iterator<Track> it = playlist.iterator();',
+    'while (it.hasNext()) {',
+    `    Track track = it.next(); // ${current.title}`,
+    '    // …',
+    '}',
     `// Visited: ${visited.join(' → ')}`,
-    `Track current = /* ${current.title} */;`,
     `// hasNext() → ${hasNext(state)}`,
   ].join('\n')
 }
 
-export function javaSource(state: IteratorState): string {
+export function javaSource(): string {
   const trackLiterals = playlist
     .map(track => `        new Track("${track.title}", "${track.artist}")`)
     .join(',\n')
-
-  const clientLines = (() => {
-    if (state.currentIndex === null) {
-      return [
-        '        Iterator<Track> it = playlist.iterator();',
-        '        // No track yielded yet — hasNext() is true while songs remain',
-        `        System.out.println(it.hasNext()); // ${hasNext(state)}`,
-      ]
-    }
-    const steps = playlist.slice(0, state.nextIndex).flatMap((track, index) => {
-      const lines = [
-        `        Track t${index + 1} = it.next(); // ${track.title}`,
-      ]
-      return lines
-    })
-    return [
-      '        Iterator<Track> it = playlist.iterator();',
-      ...steps,
-      `        System.out.println(it.hasNext()); // ${hasNext(state)}`,
-    ]
-  })()
 
   return `import java.util.Iterator;
 import java.util.List;
@@ -123,7 +108,11 @@ public class PlaylistDemo {
         Playlist playlist = new Playlist(List.of(
 ${trackLiterals}
         ));
-${clientLines.join('\n')}
+        Iterator<Track> it = playlist.iterator();
+        while (it.hasNext()) {
+            Track track = it.next();
+            System.out.println(track.title() + " — " + track.artist());
+        }
     }
 }`
 }

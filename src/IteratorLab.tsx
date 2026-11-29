@@ -16,7 +16,7 @@ export function IteratorLab({ tab }: { tab: string }) {
   const current = currentTrack(state)
   const canAdvance = hasNext(state)
   const liveJava = fluentTraversal(state)
-  const source = javaSource(state)
+  const source = javaSource()
 
   const advance = () => setState(currentState => next(currentState))
   const restart = () => setState(reset())
@@ -67,7 +67,7 @@ export function IteratorLab({ tab }: { tab: string }) {
             <div className="step-label">01 <span>TRAVERSE WITH THE ITERATOR</span></div>
             <h3>Sequential access. Hidden storage.</h3>
             <p>The client only asks <code>hasNext()</code> and <code>next()</code>. How the playlist stores songs stays private.</p>
-            <div className="singleton-controls">
+            <div className="singleton-controls iterator-controls">
               <button className="primary" disabled={!canAdvance} onClick={advance}>
                 {canAdvance ? 'Next track →' : 'No next element'}
               </button>
