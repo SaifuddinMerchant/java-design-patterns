@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { CoffeeLab } from './CoffeeLab'
 import { SingletonLab } from './SingletonLab'
 import { BuilderLab } from './BuilderLab'
+import { BridgeLab } from './BridgeLab'
 import { IteratorLab } from './IteratorLab'
 import { Practice, practiceQuestionCount } from './Practice'
 
 const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
-const available = new Set(['Singleton', 'Decorator', 'Builder', 'Iterator'])
+const available = new Set(['Singleton', 'Decorator', 'Builder', 'Bridge', 'Iterator'])
 const tabs = ['Playground', 'The concept', 'Java implementation']
 const lessons = {
   Singleton: {
@@ -21,7 +22,6 @@ const lessons = {
     idea: ['One object.', 'Many clients.'],
     ideaBody: 'Construction happens once. Later calls return that same instance.',
     mini: ['Client', '↓', 'getInstance()', '↓', 'Single instance'],
-    related: [['Factory Method', 'Creates many products'], ['Prototype', 'Copies an existing object']],
   },
   Builder: {
     crumb: 'Creational',
@@ -35,7 +35,19 @@ const lessons = {
     idea: ['Many steps.', 'One product.'],
     ideaBody: 'Fluent setters collect parts. Defaults fill gaps. build() returns the Computer.',
     mini: ['Client', '↓', 'Builder steps', '↓', 'Computer'],
-    related: [['Factory Method', 'Chooses a product type'], ['Prototype', 'Copies an existing object']],
+  },
+  Bridge: {
+    crumb: 'Structural',
+    meta: 'STRUCTURAL',
+    time: '12 min',
+    level: 'Intermediate',
+    number: '07',
+    intro: ['Split remotes from devices.', 'Extend either side without rewriting the other.'],
+    hook: 'Two hierarchies. One shared API.',
+    principle: 'INDEPENDENT VARIATION',
+    idea: ['Abstraction.', 'Implementation.'],
+    ideaBody: 'Remotes delegate through Device. Mute reuses setVolume(0)—devices stay untouched.',
+    mini: ['Remote', '↓', 'Device API', '↓', 'TV / Radio'],
   },
   Decorator: {
     crumb: 'Structural',
@@ -49,7 +61,6 @@ const lessons = {
     idea: ['More behavior.', 'Same interface.'],
     ideaBody: 'Each wrapper adds something new, without changing what’s inside.',
     mini: ['Decorator', '↓', 'Decorator', '↓', 'Component'],
-    related: [['Proxy', 'Access control'], ['Composite', 'Object hierarchies']],
   },
   Iterator: {
     crumb: 'Behavioral',
@@ -63,7 +74,6 @@ const lessons = {
     idea: ['One cursor.', 'Hidden storage.'],
     ideaBody: 'Clients ask the iterator for the next element. The playlist keeps its internals private.',
     mini: ['Client', '↓', 'hasNext() / next()', '↓', 'Track'],
-    related: [['Visitor', 'Adds operations over a structure'], ['Composite', 'Object hierarchies']],
   },
 } as const
 
@@ -128,7 +138,7 @@ export default function App() {
           {tabs.map((item, index) => <button role="tab" id={'tab' + index} aria-controls="panel" aria-selected={tab === item} className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}><small>0{index + 1}</small>{item}</button>)}
         </div>
         <div role="tabpanel" id="panel" aria-labelledby={'tab' + tabs.indexOf(tab)}>
-          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : <SingletonLab tab={tab} />}
+          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : <SingletonLab tab={tab} />}
         </div>
         <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </>}
@@ -142,11 +152,6 @@ export default function App() {
           <h3>{lesson.idea[0]}<br />{lesson.idea[1]}</h3>
           <p>{lesson.ideaBody}</p>
           <div className="mini">{lesson.mini.map((line, index) => <span key={index}>{line}{index < lesson.mini.length - 1 && <br />}</span>)}</div>
-        </div>
-        <div className="related">
-          <div className="eyelabel">CONNECT THE DOTS</div>
-          {lesson.related.map(([name, detail]) => <p key={name}>{name} <small>{detail}</small></p>)}
-          <small>Related labs coming soon</small>
         </div>
       </aside>
       </>}
