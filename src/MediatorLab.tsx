@@ -148,7 +148,7 @@ export function MediatorLab({ tab }: { tab: string }) {
       <p>Facade simplifies a subsystem for an outside client. Mediator sits among peers so they coordinate without referring to one another. A tower that planes register with is not the same as a “universal remote” that hides a home theater from the user.</p>
       <h2>Where you have seen this idea</h2>
       <h3>Coordinator shape—not every event bus</h3>
-      <p>Look for a central object that owns interaction rules among colleagues. Chat-room servers and dialog controllers often match. Spring application events, Guava EventBus, and similar APIs are usually closer to Observer: they broadcast, they do not decide who gets the runway. Prefer recognizing the coordinator shape over forcing a weak JDK one-to-one.</p>
+      <p>Look for a central object that owns interaction rules among colleagues. Chat-room servers and dialog controllers often match. Spring application events, Guava EventBus, and similar APIs are usually closer to Observer: they broadcast, they do not decide who gets the runway.</p>
     </article>
     <article hidden={tab !== 'Java implementation'}>
       <h2>Minimal ControlTower mediator</h2>
