@@ -12,7 +12,7 @@ The platform will cover the three GoF pattern categories:
 
 Planned learning experiences include Java code examples, explanations of practical use cases and tradeoffs, and interactive visualizations that let learners explore a pattern's behavior step by step.
 
-The project is currently at the foundation stage: the application displays a Hello World page. Pattern content and interactive learning features are planned for future development.
+The shared website template is implemented with responsive navigation for all 23 patterns, collapsible categories, pattern filtering, and light/dark themes. Decorator is the single available lesson; all other pattern entries are inactive. The Decorator lesson includes a coffee builder, dynamic wrapper diagram, generated Java, forward/backward execution steps, explanatory content, Java I/O examples, a knowledge check, and a revision card. Simulations run deterministically in TypeScript; Java is displayed as an equivalent implementation, not executed. Comparison labs, practice, bookmarks, persistent learning progress, the secondary stream pipeline, and other pattern simulations remain future work.
 
 ## Run locally
 
@@ -32,6 +32,10 @@ npm run build
 npm run preview
 ```
 
+## Verify the simulation
+
+Run `node --experimental-strip-types script/check-simulation.ts` to check wrapper order, totals, delegation and returns, duplicate ingredients, removal, and reset without a testing framework.
+
 ## Deploy to AWS
 
 Requires PowerShell, AWS CLI v2, and configured AWS credentials with permission to upload to the existing S3 bucket and create CloudFront invalidations. Run `npm ci` first if dependencies are not installed.
@@ -41,3 +45,4 @@ Requires PowerShell, AWS CLI v2, and configured AWS credentials with permission 
 ```
 
 The [deployment script](./script/deploy.ps1) builds the application, uploads the static output to the `java-design-pattern` S3 bucket, and requests cache invalidation for CloudFront distribution `E4KYZGJAXY20`. Cache invalidation completes asynchronously. AWS infrastructure must already exist.
+
