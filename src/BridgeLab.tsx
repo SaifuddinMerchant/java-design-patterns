@@ -162,28 +162,24 @@ export function BridgeLab({ tab }: { tab: string }) {
     </div>
     <article hidden={tab !== 'The concept'}>
       <h2>The problem: subclass explosion</h2>
-      <p>If every remote variant needs a subclass per device, Basic+TV, Basic+Radio, Advanced+TV, and Advanced+Radio multiply into a grid. Add a new device or a new remote feature and the class count explodes again.</p>
+      <p>Without Bridge, each remote type tends to get its own subclass for every device: BasicRemoteForTV, BasicRemoteForRadio, AdvancedRemoteForTV, AdvancedRemoteForRadio. Two remotes and two devices already mean four classes. A third device or a new remote feature forces another round of duplicates.</p>
       <h3>The analogy</h3>
-      <p>A remote speaks a small control vocabulary—power, volume—while the TV or radio owns the hardware details. Pair any remote with any device through one Device interface. Advanced mute is just another remote method that calls <code>setVolume(0)</code>; TV and Radio never grow a mute API.</p>
+      <p>Think of a remote and a device as two separate product lines. Remotes offer controls like power and volume. Devices own the hardware. Bridge connects them through one shared Device interface, so any remote can drive any device. Advanced mute is just a remote feature that calls <code>setVolume(0)</code>—TV and Radio never need their own mute method.</p>
       <h2>Pattern anatomy</h2>
       <div className="anatomy">{participants.map(([role, name, description]) => <div key={role}><small>{role}</small><b>{name}</b><p>{description}</p></div>)}</div>
       <h3>When to use it</h3>
-      <p>Use Bridge when an abstraction and its implementation should evolve independently—new remotes without touching devices, or new devices without rewriting remotes. It fits drivers, UI toolkits, and other dual hierarchies that share a stable implementor API.</p>
+      <p>Use Bridge when two hierarchies should grow on their own—new remotes without editing devices, or new devices without rewriting remotes. That shows up in drivers, UI toolkits, and other designs where a control layer talks to interchangeable implementations through a stable API.</p>
       <h3>When not to use it</h3>
-      <p>Skip Bridge when there is only one implementation axis or the abstraction rarely changes. A single concrete class or a simple interface may be clearer than two parallel hierarchies.</p>
+      <p>Skip Bridge when you have only one implementation, or when the control side rarely changes. A single concrete class or a simple interface is clearer than maintaining two parallel hierarchies.</p>
       <h3>Bridge vs. Adapter</h3>
-      <p>Adapter repairs an incompatible API after the fact. Bridge designs two hierarchies to work together from the start through a shared implementor. Compatibility patch versus planned independent extension.</p>
+      <p>Adapter makes an existing, mismatched API usable after the fact. Bridge plans two hierarchies to work together from the start through a shared interface. One patches compatibility; the other designs for independent extension.</p>
       <h3>Bridge vs. Decorator</h3>
-      <p>Decorator stacks wrappers that share one interface to add responsibilities. Bridge links an abstraction hierarchy to an implementor hierarchy. The takeaway is independent variation, not a wrapper chain.</p>
+      <p>Decorator wraps an object with the same interface to add behavior. Bridge links a control hierarchy to an implementation hierarchy. The goal is independent variation on both sides, not a stack of wrappers.</p>
       <h3>Not Facade’s “universal remote”</h3>
-      <p>Facade’s household metaphor is a universal remote that simplifies a whole subsystem behind one button. Bridge’s remotes still expose control steps; the point is dual hierarchies, not hiding complexity.</p>
+      <p>Facade’s “universal remote” metaphor means one simple button that hides a whole subsystem. Bridge remotes still expose ordinary controls; the point is keeping remotes and devices as separate, swappable hierarchies—not hiding complexity behind one call.</p>
       <h2>Where you have seen this idea</h2>
       <h3>Independently extensible pairs</h3>
-      <p>You meet the same design principle in device drivers and UI toolkits: a stable control or rendering abstraction over pluggable implementations. Prefer that recognition over forcing a single flagship JDK class name—the intent is independent extension through a shared implementor API.</p>
-      <pre>{`Device device = new Radio();
-AdvancedRemote remote = new AdvancedRemote(device);
-remote.togglePower();
-remote.mute(); // device.setVolume(0)`}</pre>
+      <p>The same idea shows up in device drivers and UI toolkits: a stable control or rendering layer over pluggable implementations. There is no single flagship JDK class to memorize here—the pattern to recognize is two sides that extend independently through a shared API.</p>
     </article>
     <article hidden={tab !== 'Java implementation'}>
       <h2>Minimal Bridge for remotes and devices</h2>
