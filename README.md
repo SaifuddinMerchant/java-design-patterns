@@ -1,18 +1,8 @@
 # Java Design Patterns
 
-An interactive learning platform for exploring the 23 Gang of Four (GoF) design patterns in Java. The goal is to help developers understand the problems each pattern solves, how its parts work together, and when to apply it.
+An interactive learning platform for the 23 Gang of Four design patterns in Java. Learners explore what each pattern solves, how its parts work together, and when to apply it—through explanations, Java examples, and interactive visualizations.
 
-## Project scope
-
-The platform will cover the three GoF pattern categories:
-
-- **Creational:** how objects are created.
-- **Structural:** how classes and objects are composed.
-- **Behavioral:** how objects communicate and share responsibilities.
-
-Planned learning experiences include Java code examples, explanations of practical use cases and tradeoffs, and interactive visualizations that let learners explore a pattern's behavior step by step.
-
-The shared website template is implemented with responsive navigation for all 23 patterns, collapsible categories, pattern filtering, and light/dark themes. Singleton and Decorator are the available lessons; all other pattern entries are inactive. The Singleton lesson is a shared-configuration lab: services request one AppConfig, a region change is visible on that same instance, and the equivalent Java can be an eager field, a lazy holder, or an enum. The Decorator lesson includes a coffee builder, dynamic wrapper diagram, generated Java, forward/backward execution steps, explanatory content, Java I/O examples, a knowledge check, and a revision card. Both lessons use the same page structure: playground, concept, Java implementation, and knowledge check. Simulations run deterministically in TypeScript; Java is displayed as an equivalent implementation, not executed. Comparison labs, practice, bookmarks, persistent learning progress, the secondary stream pipeline, and the other pattern simulations remain future work.
+Creational, structural, and behavioral patterns are organized in a shared site shell with filtering and light/dark themes. A few lessons are published today; the rest appear in the catalog as upcoming. Published lessons share the same structure (playground, concept, Java implementation) plus scenario practice. Simulations run in TypeScript; Java is shown as the equivalent implementation.
 
 ## Run locally
 
@@ -25,8 +15,6 @@ npm run dev
 
 Open the URL printed in the terminal (normally http://localhost:5173).
 
-To build and preview the production version:
-
 ```sh
 npm run build
 npm run preview
@@ -34,15 +22,16 @@ npm run preview
 
 ## Verify the simulation
 
-Run `node --experimental-strip-types script/check-simulation.ts` to check wrapper order, totals, delegation and returns, duplicate ingredients, removal, and reset without a testing framework.
+```sh
+node --experimental-strip-types script/check-simulation.ts
+```
 
 ## Deploy to AWS
 
-Requires PowerShell, AWS CLI v2, and configured AWS credentials with permission to upload to the existing S3 bucket and create CloudFront invalidations. Run `npm ci` first if dependencies are not installed.
+Requires PowerShell, AWS CLI v2, and configured AWS credentials.
 
 ```powershell
 ./script/deploy.ps1
 ```
 
-The [deployment script](./script/deploy.ps1) builds the application, uploads the static output to the `java-design-pattern` S3 bucket, and requests cache invalidation for CloudFront distribution `E4KYZGJAXY20`. Cache invalidation completes asynchronously. AWS infrastructure must already exist.
-
+Builds the app, uploads to S3, and invalidates the CloudFront cache. Infrastructure must already exist.
