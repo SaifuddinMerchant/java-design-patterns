@@ -21,7 +21,6 @@ const lessons = {
     idea: ['One object.', 'Many clients.'],
     ideaBody: 'Construction happens once. Later calls return that same instance.',
     mini: ['Client', '↓', 'getInstance()', '↓', 'Single instance'],
-    related: [['Factory Method', 'Creates many products'], ['Prototype', 'Copies an existing object']],
   },
   Builder: {
     crumb: 'Creational',
@@ -35,7 +34,6 @@ const lessons = {
     idea: ['Many steps.', 'One product.'],
     ideaBody: 'Fluent setters collect parts. Defaults fill gaps. build() returns the Computer.',
     mini: ['Client', '↓', 'Builder steps', '↓', 'Computer'],
-    related: [['Factory Method', 'Chooses a product type'], ['Prototype', 'Copies an existing object']],
   },
   Bridge: {
     crumb: 'Structural',
@@ -49,7 +47,6 @@ const lessons = {
     idea: ['Abstraction.', 'Implementation.'],
     ideaBody: 'Remotes delegate through Device. Mute reuses setVolume(0)—devices stay untouched.',
     mini: ['Remote', '↓', 'Device API', '↓', 'TV / Radio'],
-    related: [['Adapter', 'After-the-fact compatibility'], ['Decorator', 'Stacked responsibilities']],
   },
   Decorator: {
     crumb: 'Structural',
@@ -63,7 +60,6 @@ const lessons = {
     idea: ['More behavior.', 'Same interface.'],
     ideaBody: 'Each wrapper adds something new, without changing what’s inside.',
     mini: ['Decorator', '↓', 'Decorator', '↓', 'Component'],
-    related: [['Proxy', 'Access control'], ['Composite', 'Object hierarchies']],
   },
 } as const
 
@@ -142,11 +138,6 @@ export default function App() {
           <h3>{lesson.idea[0]}<br />{lesson.idea[1]}</h3>
           <p>{lesson.ideaBody}</p>
           <div className="mini">{lesson.mini.map((line, index) => <span key={index}>{line}{index < lesson.mini.length - 1 && <br />}</span>)}</div>
-        </div>
-        <div className="related">
-          <div className="eyelabel">CONNECT THE DOTS</div>
-          {lesson.related.map(([name, detail]) => <p key={name}>{name} <small>{detail}</small></p>)}
-          <small>Related labs coming soon</small>
         </div>
       </aside>
       </>}

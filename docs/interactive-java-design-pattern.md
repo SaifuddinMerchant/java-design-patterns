@@ -99,7 +99,6 @@ The main content area should contain the pattern explanation, interactive simula
 On sufficiently wide screens, display:
 
 - Article table of contents
-- Related patterns
 - Prerequisite concepts
 - Review status
 
@@ -260,26 +259,13 @@ Explain the situations in which the pattern is appropriate.
 
 Explain the disadvantages, unnecessary complexity and common misuses.
 
-### 4.11 Related Patterns
-
-Compare the current pattern with structurally or behaviorally similar patterns.
-
-Examples:
-
-- Decorator vs. Proxy
-- Strategy vs. State
-- Adapter vs. Facade
-- Builder vs. Factory Method
-- Factory Method vs. Abstract Factory
-- Observer vs. Mediator
-
-### 4.12 Knowledge Check
+### 4.11 Knowledge Check
 
 Provide short scenario-based questions and interactive challenges.
 
 Avoid questions that rely exclusively on memorizing definitions.
 
-### 4.13 Quick Revision
+### 4.12 Quick Revision
 
 Conclude each page with a compact revision card containing:
 
