@@ -95,7 +95,7 @@ export default function App() {
       <main id="main">
         {page === 'practice' ? <>
           <div className="breadcrumb">Design patterns <span>/</span> <b>Practice</b></div>
-          <div className="title-row"><div><div className="meta"><b>SCENARIO PRACTICE</b><span>3 questions</span></div><h1>Practice<span>.</span></h1><p className="intro">Choose the pattern that fits each situation.<br />Questions appear in a randomized order.</p></div></div>
+          <div className="title-row"><div><div className="meta"><b>SCENARIO PRACTICE</b><span>3 questions</span></div><h1>Choose the pattern</h1><p className="intro">Choose the pattern that fits each situation. Questions appear in a randomized order.</p></div></div>
           <Practice />
           <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </> : <>

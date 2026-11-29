@@ -48,9 +48,7 @@ export function Practice() {
   const [answers, setAnswers] = useState<Record<string, string | undefined>>({})
 
   return <section className="practice">
-    <small className="badge">PUT IT INTO PRACTICE</small>
-    <h2>Choose the pattern</h2>
-    <p>Try all three scenarios. Your feedback appears as soon as you choose an answer.</p>
+    <p className="intro">Try the scenarios. Your feedback appears as soon as you choose an answer.</p>
     {order.map((question, index) => {
       const answer = answers[question.id]
       return <article key={question.id}>

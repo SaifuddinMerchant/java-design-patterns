@@ -84,7 +84,7 @@ export function BuilderLab({ tab }: { tab: string }) {
             <h3>Fluent steps. One finished machine.</h3>
             <p>Required parts fall back to defaults on build. GPU stays optional.</p>
             <div className="step-label">CPU</div>
-            <div className="ingredient-list">
+            <div className="ingredient-list parts-grid">
               {cpuOptions.map(option => (
                 <button key={option} className={selection.cpu === option ? 'picked' : ''} aria-pressed={selection.cpu === option} onClick={() => pick('cpu', option as CpuOption)}>
                   <b>{option}</b><small>{option === defaults.cpu ? 'default' : 'option'}</small>
@@ -92,7 +92,7 @@ export function BuilderLab({ tab }: { tab: string }) {
               ))}
             </div>
             <div className="step-label">RAM</div>
-            <div className="ingredient-list">
+            <div className="ingredient-list parts-grid">
               {ramOptions.map(option => (
                 <button key={option} className={selection.ram === option ? 'picked' : ''} aria-pressed={selection.ram === option} onClick={() => pick('ram', option as RamOption)}>
                   <b>{option}</b><small>{option === defaults.ram ? 'default' : 'option'}</small>
@@ -100,7 +100,7 @@ export function BuilderLab({ tab }: { tab: string }) {
               ))}
             </div>
             <div className="step-label">Storage</div>
-            <div className="ingredient-list">
+            <div className="ingredient-list parts-grid">
               {storageOptions.map(option => (
                 <button key={option} className={selection.storage === option ? 'picked' : ''} aria-pressed={selection.storage === option} onClick={() => pick('storage', option as StorageOption)}>
                   <b>{option}</b><small>{option === defaults.storage ? 'default' : 'option'}</small>
@@ -108,7 +108,7 @@ export function BuilderLab({ tab }: { tab: string }) {
               ))}
             </div>
             <div className="step-label">GPU <span>OPTIONAL</span></div>
-            <div className="ingredient-list">
+            <div className="ingredient-list parts-grid">
               {gpuOptions.map(option => (
                 <button key={option} className={selection.gpu === option ? 'picked' : ''} aria-pressed={selection.gpu === option} onClick={() => pick('gpu', option as GpuOption)}>
                   <b>{option}</b><small>optional</small>
