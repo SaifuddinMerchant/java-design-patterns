@@ -1,0 +1,35 @@
+schema: spec-driven
+
+context: |
+  Pattern lessons use three tabs: Playground, The concept, and Java implementation.
+  Simulations are deterministic TypeScript; Java is displayed as an equivalent implementation, not executed.
+  Prefer lean pattern anatomy; optional GoF roles (for example Director) are out of scope unless explicitly requested.
+  New pattern labs should mirror the Singleton/Decorator module shape (lab component plus content module).
+  The app is a static frontend; do not add backend services, auth, or new npm dependencies unless agreed.
+  Publishing a pattern always includes a matching Practice scenario question with immediate feedback and an updated question count; treat this as the default—do not ask whether Practice should be updated unless the user explicitly opts out.
+
+rules:
+  proposal:
+    - Always state what is out of scope
+    - Keep proposals concise and focused on why and what, not implementation detail
+    - When adding or publishing a pattern lesson, include Practice scenario sync in scope by default
+  design:
+    - Put optional GoF participants in Non-Goals unless the change explicitly requests them
+    - Prefer reusing existing lab layout and CSS patterns over introducing a new visual system
+  specs:
+    - Specify learner-observable behavior (catalog availability, playground actions, concept coverage, Practice feedback)
+    - Avoid framework-specific or file-level implementation details
+    - For each new published pattern, require a Practice scenario whose correct answer is that pattern
+  tasks:
+    - Always include a Practice sync task when publishing a new pattern (scenario, feedback, question count)
+    - Each implementation group should include how to verify (build, playground smoke-check, or observable UI behavior)
+    - Do not introduce a testing framework unless the change explicitly requests it
+
+operations:
+  apply:
+    guidance:
+      - After application changes, run npm run build and smoke-check the affected lesson or Practice flow
+      - Do not add npm dependencies unless the change explicitly requires them
+  archive:
+    guidance:
+      - Summarize which patterns or Practice scenarios shipped before finishing
