@@ -4,11 +4,12 @@ import { SingletonLab } from './SingletonLab'
 import { BuilderLab } from './BuilderLab'
 import { BridgeLab } from './BridgeLab'
 import { IteratorLab } from './IteratorLab'
+import { MediatorLab } from './MediatorLab'
 import { StrategyLab } from './StrategyLab'
 import { Practice, practiceQuestionCount } from './Practice'
 
 const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
-const available = new Set(['Singleton', 'Decorator', 'Builder', 'Bridge', 'Iterator', 'Strategy'])
+const available = new Set(['Singleton', 'Decorator', 'Builder', 'Bridge', 'Iterator', 'Mediator', 'Strategy'])
 const tabs = ['Playground', 'The concept', 'Java implementation']
 const lessons = {
   Singleton: {
@@ -75,6 +76,19 @@ const lessons = {
     idea: ['One cursor.', 'Hidden storage.'],
     ideaBody: 'Clients ask the iterator for the next element. The playlist keeps its internals private.',
     mini: ['Client', '↓', 'hasNext() / next()', '↓', 'Track'],
+  },
+  Mediator: {
+    crumb: 'Behavioral',
+    meta: 'BEHAVIORAL',
+    time: '12 min',
+    level: 'Intermediate',
+    number: '17',
+    intro: ['Coordinate peers through one tower.', 'Planes never call each other.'],
+    hook: 'Talk to the mediator. Not to peers.',
+    principle: 'CENTRALIZED COORDINATION',
+    idea: ['One tower.', 'Many colleagues.'],
+    ideaBody: 'Grant, queue, deny, and promote live in the control tower so planes stay decoupled.',
+    mini: ['Plane', '↓', 'ControlTower', '↓', 'Runway / queue'],
   },
   Strategy: {
     crumb: 'Behavioral',
@@ -155,7 +169,7 @@ export default function App() {
           {tabs.map((item, index) => <button role="tab" id={'tab' + index} aria-controls="panel" aria-selected={tab === item} className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}><small>0{index + 1}</small>{item}</button>)}
         </div>
         <div role="tabpanel" id="panel" aria-labelledby={'tab' + tabs.indexOf(tab)}>
-          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : <SingletonLab tab={tab} />}
+          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Mediator' ? <MediatorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : <SingletonLab tab={tab} />}
         </div>
         <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </>}

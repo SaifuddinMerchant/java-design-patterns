@@ -62,6 +62,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
     },
   },
   {
+    id: 'mediator',
+    title: 'Planes that must not radio each other',
+    prompt: 'Three aircraft need to share one runway with a short landing queue. Each plane should request landing without knowing the others exist. Grant, queue, deny, and promote decisions must live in one place so adding a fourth plane does not wire new peer-to-peer links. Which pattern fits best?',
+    choices: ['Mediator', 'Observer', 'Facade'],
+    answer: 'Mediator',
+    feedback: {
+      Mediator: 'Correct. Interaction logic lives in a central coordinator so colleagues stay decoupled—planes talk only to the tower, which grants, queues, denies, or promotes.',
+      Observer: 'Try again. Observer broadcasts state changes to many listeners. Here the need is directed coordination decisions among peers, not fan-out notify.',
+      Facade: 'Try again. Facade simplifies a subsystem for an outside client. Here peers must coordinate with each other through a central object, not hide a subsystem behind one entry point.',
+    },
+  },
+  {
     id: 'strategy',
     title: 'Checkout that swaps how it pays',
     prompt: 'A checkout service must charge the same order total through Credit Card, PayPal, or a digital wallet. Callers choose the payment method at runtime. The checkout object should stay the same collaborator—only the payment algorithm swaps—without growing if/else branches or a subclass per method. Which pattern fits best?',
