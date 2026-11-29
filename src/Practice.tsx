@@ -73,6 +73,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
       Facade: 'Try again. Facade simplifies a subsystem for an outside client. Here peers must coordinate with each other through a central object, not hide a subsystem behind one entry point.',
     },
   },
+  {
+    id: 'strategy',
+    title: 'Checkout that swaps how it pays',
+    prompt: 'A checkout service must charge the same order total through Credit Card, PayPal, or a digital wallet. Callers choose the payment method at runtime. The checkout object should stay the same collaborator—only the payment algorithm swaps—without growing if/else branches or a subclass per method. Which pattern fits best?',
+    choices: ['Strategy', 'State', 'Command'],
+    answer: 'Strategy',
+    feedback: {
+      Strategy: 'Correct. Strategy lets interchangeable algorithms (payment methods) be selected through a shared context, so Checkout delegates pay() without changing its own shape when the method swaps.',
+      State: 'Try again. State changes behavior because of internal transitions. Here the client chooses the payment algorithm up front; checkout does not flip methods because of its own state machine.',
+      Command: 'Try again. Command encapsulates a request—often for undo, queueing, or logging. This scenario needs interchangeable how-to-pay algorithms, not a queued request object.',
+    },
+  },
 ]
 
 export const practiceQuestionCount = questions.length
