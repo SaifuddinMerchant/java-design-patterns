@@ -3,10 +3,11 @@ import { CoffeeLab } from './CoffeeLab'
 import { SingletonLab } from './SingletonLab'
 import { BuilderLab } from './BuilderLab'
 import { BridgeLab } from './BridgeLab'
+import { IteratorLab } from './IteratorLab'
 import { Practice, practiceQuestionCount } from './Practice'
 
 const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
-const available = new Set(['Singleton', 'Decorator', 'Builder', 'Bridge'])
+const available = new Set(['Singleton', 'Decorator', 'Builder', 'Bridge', 'Iterator'])
 const tabs = ['Playground', 'The concept', 'Java implementation']
 const lessons = {
   Singleton: {
@@ -61,6 +62,19 @@ const lessons = {
     ideaBody: 'Each wrapper adds something new, without changing what’s inside.',
     mini: ['Decorator', '↓', 'Decorator', '↓', 'Component'],
   },
+  Iterator: {
+    crumb: 'Behavioral',
+    meta: 'BEHAVIORAL',
+    time: '12 min',
+    level: 'Foundational',
+    number: '16',
+    intro: ['Walk elements one by one.', 'Never depend on how the collection stores them.'],
+    hook: 'hasNext, then next. Stop cleanly.',
+    principle: 'SEQUENTIAL ACCESS',
+    idea: ['One cursor.', 'Hidden storage.'],
+    ideaBody: 'Clients ask the iterator for the next element. The playlist keeps its internals private.',
+    mini: ['Client', '↓', 'hasNext() / next()', '↓', 'Track'],
+  },
 } as const
 
 type PatternName = keyof typeof lessons
@@ -85,7 +99,10 @@ export default function App() {
     <a className="skip" href="#main">Skip to content</a>
     <header>
       <a className="brand" href="#main"><b className="logo">p↗</b>pattern<span>lab</span><small>JAVA</small></a>
-      <nav aria-label="Main navigation"><a href="#main" onClick={() => setPage('patterns')}>Design patterns</a><button aria-current={page === 'practice' ? 'page' : undefined} onClick={() => { setPage('practice'); setMenu(false) }}>Practice</button></nav>
+      <nav aria-label="Main navigation">
+        <a href="#main" className={page === 'patterns' ? 'active' : ''} aria-current={page === 'patterns' ? 'page' : undefined} onClick={() => setPage('patterns')}>Design patterns</a>
+        <button className={page === 'practice' ? 'active' : ''} aria-current={page === 'practice' ? 'page' : undefined} onClick={() => { setPage('practice'); setMenu(false) }}>Practice</button>
+      </nav>
       <div className="header-end">
         <span>A little theory. A lot of doing.</span>
         <button onClick={() => setDark(!dark)} aria-label="Toggle color theme">{dark ? '☀' : '☾'}</button>
@@ -124,7 +141,7 @@ export default function App() {
           {tabs.map((item, index) => <button role="tab" id={'tab' + index} aria-controls="panel" aria-selected={tab === item} className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}><small>0{index + 1}</small>{item}</button>)}
         </div>
         <div role="tabpanel" id="panel" aria-labelledby={'tab' + tabs.indexOf(tab)}>
-          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : <SingletonLab tab={tab} />}
+          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : <SingletonLab tab={tab} />}
         </div>
         <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </>}

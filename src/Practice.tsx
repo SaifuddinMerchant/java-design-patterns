@@ -49,6 +49,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
       Decorator: 'Try again. Decorator stacks wrappers to add responsibilities on one object. This scenario needs two hierarchies—controls and devices—linked through a shared API.',
     },
   },
+  {
+    id: 'iterator',
+    title: 'A playlist without leaking storage',
+    prompt: 'Several UI panels need to walk the same music playlist one track at a time. The playlist may later switch from an array to a filtered linked structure. Clients must not depend on indexes or the internal collection type—only on sequential access that stops cleanly when nothing remains. Which pattern fits best?',
+    choices: ['Iterator', 'Visitor', 'Factory Method'],
+    answer: 'Iterator',
+    feedback: {
+      Iterator: 'Correct. Iterator provides sequential access through hasNext/next without exposing how the playlist stores songs, so clients stay stable when the representation changes.',
+      Visitor: 'Try again. Visitor adds new operations over a structure of typed elements. Here the need is walking elements without revealing storage, not extending operations.',
+      'Factory Method': 'Try again. Factory Method specializes which product to create. It does not define sequential traversal of a collection.',
+    },
+  },
 ]
 
 export const practiceQuestionCount = questions.length
