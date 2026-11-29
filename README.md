@@ -1,52 +1,43 @@
-# Software Engineering Learning
+# Java Design Patterns
 
-A minimal React and TypeScript application built with Vite and plain CSS. The landing page displays **Hello World**.
+An interactive learning platform for exploring the 23 Gang of Four (GoF) design patterns in Java. The goal is to help developers understand the problems each pattern solves, how its parts work together, and when to apply it.
 
-## Prerequisites
+## Project scope
 
-- Node.js 22.12+ (22.x) or Node.js 24+; Node.js 24 LTS is recommended.
-- npm (included with Node.js).
+The platform will cover the three GoF pattern categories:
 
-## Install
+- **Creational:** how objects are created.
+- **Structural:** how classes and objects are composed.
+- **Behavioral:** how objects communicate and share responsibilities.
+
+Planned learning experiences include Java code examples, explanations of practical use cases and tradeoffs, and interactive visualizations that let learners explore a pattern's behavior step by step.
+
+The project is currently at the foundation stage: the application displays a Hello World page. Pattern content and interactive learning features are planned for future development.
+
+## Run locally
+
+Requires Node.js 22.12+ (22.x) or 24+, and npm.
 
 ```sh
 npm ci
-```
-
-The committed package-lock.json provides reproducible dependency installation.
-
-## Local development
-
-```sh
 npm run dev
 ```
 
-Open the URL printed by Vite (normally http://localhost:5173). Changes in src update automatically. Press Ctrl+C to stop the server.
+Open the URL printed in the terminal (normally http://localhost:5173).
 
-## Production build
+To build and preview the production version:
 
 ```sh
 npm run build
-```
-
-This checks TypeScript and generates static HTML, JavaScript, and CSS in dist/. The output is suitable for AWS S3 static website hosting; no backend or Node.js runtime is required to serve it. Upload the contents of dist/ with index.html as the index document when configuring hosting separately. Infrastructure and deployment are outside this project’s scope.
-
-## Preview the production build
-
-After building:
-
-```sh
 npm run preview
 ```
 
-Open the printed URL (normally http://localhost:4173). Press Ctrl+C to stop. Preview is intended for local verification.
+## Deploy to AWS
 
-## Project layout
+Requires PowerShell, AWS CLI v2, and configured AWS credentials with permission to upload to the existing S3 bucket and create CloudFront invalidations. Run `npm ci` first if dependencies are not installed.
 
-- src/App.tsx: landing page component.
-- src/main.tsx: React entry point.
-- src/index.css: plain CSS styles.
-- index.html: HTML entry point.
-- vite.config.ts: Vite configuration.
+```powershell
+./script/deploy.ps1
+```
 
-Dependencies are limited to React, React DOM, TypeScript, Vite, the React Vite plugin, and the required type definitions. No testing framework or additional application libraries are included.
+The [deployment script](./script/deploy.ps1) builds the application, uploads the static output to the `java-design-pattern` S3 bucket, and requests cache invalidation for CloudFront distribution `E4KYZGJAXY20`. Cache invalidation completes asynchronously. AWS infrastructure must already exist.
