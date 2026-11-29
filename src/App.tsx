@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { CoffeeLab } from './CoffeeLab'
 import { SingletonLab } from './SingletonLab'
 import { BuilderLab } from './BuilderLab'
-import { Practice } from './Practice'
+import { BridgeLab } from './BridgeLab'
+import { Practice, practiceQuestionCount } from './Practice'
 
 const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
-const available = new Set(['Singleton', 'Decorator', 'Builder'])
+const available = new Set(['Singleton', 'Decorator', 'Builder', 'Bridge'])
 const tabs = ['Playground', 'The concept', 'Java implementation']
 const lessons = {
   Singleton: {
@@ -35,6 +36,20 @@ const lessons = {
     ideaBody: 'Fluent setters collect parts. Defaults fill gaps. build() returns the Computer.',
     mini: ['Client', '↓', 'Builder steps', '↓', 'Computer'],
     related: [['Factory Method', 'Chooses a product type'], ['Prototype', 'Copies an existing object']],
+  },
+  Bridge: {
+    crumb: 'Structural',
+    meta: 'STRUCTURAL',
+    time: '12 min',
+    level: 'Intermediate',
+    number: '07',
+    intro: ['Split remotes from devices.', 'Extend either side without rewriting the other.'],
+    hook: 'Two hierarchies. One shared API.',
+    principle: 'INDEPENDENT VARIATION',
+    idea: ['Abstraction.', 'Implementation.'],
+    ideaBody: 'Remotes delegate through Device. Mute reuses setVolume(0)—devices stay untouched.',
+    mini: ['Remote', '↓', 'Device API', '↓', 'TV / Radio'],
+    related: [['Adapter', 'After-the-fact compatibility'], ['Decorator', 'Stacked responsibilities']],
   },
   Decorator: {
     crumb: 'Structural',
@@ -90,12 +105,12 @@ export default function App() {
           {patterns.filter(name => name.toLowerCase().includes(search.toLowerCase())).map(name => <button disabled={!available.has(name)} className={'pattern ' + (pattern === name ? 'active' : '')} key={name} aria-current={pattern === name ? 'page' : undefined} onClick={() => choose(name as PatternName)}><i />{name}{available.has(name) && <span>●</span>}</button>)}
         </details>)}
         {noMatches && <p>No matching patterns.</p>}
-        <div className="sidebar-card"><span>✧</span><b>Learn by building.</b><p>Small experiments.<br />Lasting mental models.</p><small>3 of 23 labs available</small></div>
+        <div className="sidebar-card"><span>✧</span><b>Learn by building.</b><p>Small experiments.<br />Lasting mental models.</p><small>{available.size} of 23 labs available</small></div>
       </aside>
       <main id="main">
         {page === 'practice' ? <>
           <div className="breadcrumb">Design patterns <span>/</span> <b>Practice</b></div>
-          <div className="title-row"><div><div className="meta"><b>SCENARIO PRACTICE</b><span>3 questions</span></div><h1>Choose the pattern</h1><p className="intro">Choose the pattern that fits each situation. Questions appear in a randomized order.</p></div></div>
+          <div className="title-row"><div><div className="meta"><b>SCENARIO PRACTICE</b><span>{practiceQuestionCount} questions</span></div><h1>Choose the pattern</h1><p className="intro">Choose the pattern that fits each situation. Questions appear in a randomized order.</p></div></div>
           <Practice />
           <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </> : <>
@@ -113,7 +128,7 @@ export default function App() {
           {tabs.map((item, index) => <button role="tab" id={'tab' + index} aria-controls="panel" aria-selected={tab === item} className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}><small>0{index + 1}</small>{item}</button>)}
         </div>
         <div role="tabpanel" id="panel" aria-labelledby={'tab' + tabs.indexOf(tab)}>
-          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : <SingletonLab tab={tab} />}
+          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : <SingletonLab tab={tab} />}
         </div>
         <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </>}
