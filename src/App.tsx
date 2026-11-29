@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { CoffeeLab } from './CoffeeLab'
 import { SingletonLab } from './SingletonLab'
+import { Practice } from './Practice'
 
 const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
 const available = new Set(['Singleton', 'Decorator'])
-const tabs = ['Playground', 'The concept', 'Java implementation', 'Knowledge check']
+const tabs = ['Playground', 'The concept', 'Java implementation']
 const lessons = {
   Singleton: {
     crumb: 'Creational',
@@ -42,12 +43,14 @@ export default function App() {
   const [dark, setDark] = useState(false)
   const [search, setSearch] = useState('')
   const [tab, setTab] = useState('Playground')
+  const [page, setPage] = useState<'patterns' | 'practice'>('patterns')
   const [menu, setMenu] = useState(false)
   const [pattern, setPattern] = useState<PatternName>('Decorator')
   const lesson = lessons[pattern]
   const choose = (next: PatternName) => {
     setPattern(next)
     setTab('Playground')
+    setPage('patterns')
     setMenu(false)
   }
   const noMatches = search && !groups.some(group => group.slice(1).some(name => name.toLowerCase().includes(search.toLowerCase())))
@@ -56,7 +59,7 @@ export default function App() {
     <a className="skip" href="#main">Skip to content</a>
     <header>
       <a className="brand" href="#main"><b className="logo">p↗</b>pattern<span>lab</span><small>JAVA</small></a>
-      <nav aria-label="Main navigation"><a href="#main">Design patterns</a>{['Comparison lab', 'Practice', 'Bookmarks'].map(item => <button disabled key={item}>{item}</button>)}</nav>
+      <nav aria-label="Main navigation"><a href="#main" onClick={() => setPage('patterns')}>Design patterns</a><button aria-current={page === 'practice' ? 'page' : undefined} onClick={() => { setPage('practice'); setMenu(false) }}>Practice</button></nav>
       <div className="header-end">
         <span>A little theory. A lot of doing.</span>
         <button onClick={() => setDark(!dark)} aria-label="Toggle color theme">{dark ? '☀' : '☾'}</button>
@@ -75,6 +78,12 @@ export default function App() {
         <div className="sidebar-card"><span>✧</span><b>Learn by building.</b><p>Small experiments.<br />Lasting mental models.</p><small>2 of 23 labs available</small></div>
       </aside>
       <main id="main">
+        {page === 'practice' ? <>
+          <div className="breadcrumb">Design patterns <span>/</span> <b>Practice</b></div>
+          <div className="title-row"><div><div className="meta"><b>SCENARIO PRACTICE</b><span>2 questions</span></div><h1>Practice<span>.</span></h1><p className="intro">Choose the pattern that fits each situation.<br />Questions appear in a randomized order.</p></div></div>
+          <Practice />
+          <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
+        </> : <>
         <div className="breadcrumb">Design patterns <span>/</span> {lesson.crumb} <span>/</span> <b>{pattern}</b></div>
         <div className="title-row">
           <div>
@@ -92,7 +101,9 @@ export default function App() {
           {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : <SingletonLab tab={tab} />}
         </div>
         <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
+        </>}
       </main>
+      {page === 'patterns' && <>
       <aside className="rightbar">
         <div className="eyelabel">IN THIS LESSON</div>
         {tabs.map((item, index) => <button key={item} onClick={() => setTab(item)} className={tab === item ? 'active' : ''}><small>0{index + 1}</small>{item}</button>)}
@@ -108,6 +119,7 @@ export default function App() {
           <small>Related labs coming soon</small>
         </div>
       </aside>
+      </>}
     </div>
   </div>
 }

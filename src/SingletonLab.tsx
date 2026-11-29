@@ -7,7 +7,6 @@ export function SingletonLab({ tab }: { tab: string }) {
   const [form, setForm] = useState<FormId>('lazy')
   const [region, setRegion] = useState<RegionId>('us-east')
   const [step, setStep] = useState(-1)
-  const [answer, setAnswer] = useState('')
   const [before, setBefore] = useState(false)
   const tracePane = useRef<HTMLDivElement>(null)
   const { created, trace } = execution(requests, form, region)
@@ -138,12 +137,7 @@ export function SingletonLab({ tab }: { tab: string }) {
       <p>Skip it for per-request, per-user, or per-test values. A shared instance passed in by the caller is easier to replace than a hard-wired accessor. Global mutable state hides dependencies and complicates tests. A stateless helper can be a static utility, which does not pretend to manage an object lifetime.</p>
       <h3>Singleton vs. Factory Method</h3>
       <p>Factory Method lets a subclass decide which product to create, and each call can return a new object. Singleton closes construction so every call returns the same object. A factory may hide how a singleton is obtained, but the patterns answer different questions: what to create, versus how many exist.</p>
-    </article>
-    <article hidden={tab !== 'Java implementation'}>
-      <h2>One constructor call. Many readers.</h2>
-      <p>Save this complete example as {form === 'enum' ? 'AppConfig.java' : 'ConfigDemo.java'}. The client follows the services and region in the playground. Stepping through the trace highlights the matching lines. A nested holder initializes safely on first use; a hand-rolled double-checked lock is easy to publish before construction finishes.</p>
-      <pre><code>{source.map((line, index) => <span key={index} className={current && line.focus === current.focus ? 'highlight' : ''}>{line.text}{'\n'}</span>)}</code></pre>
-      <h2>Where You Have Already Seen This Pattern</h2>
+    <h2>Where You Have Already Seen This Pattern</h2>
       <h3>java.lang.Runtime</h3>
       <p>Runtime is the singleton. <code>getRuntime()</code> is the accessor, and application code is the client. A second call returns the same object. The platform owns the constructor, so this is one runtime for the process in ordinary application code. A class you write is one instance per class loader: two loaders can each hold a copy.</p>
       <pre>{'Runtime first = Runtime.getRuntime();\nRuntime second = Runtime.getRuntime();\nSystem.out.println(first == second);'}</pre>
@@ -151,28 +145,12 @@ export function SingletonLab({ tab }: { tab: string }) {
       <p>The JVM creates an enum constant once, the first time the enum is used. That form resists the reflection and serialization paths that can construct a second classic singleton. It is still shared mutable state when its fields change. The Gang of Four form is a class with a private constructor and a static instance. The enum is a Java idiom for the same intent.</p>
       <pre>{'public enum Settings {\n    INSTANCE;\n\n    private String region = "us-east";\n\n    public String getRegion() { return region; }\n}'}</pre>
     </article>
-    <article hidden={tab !== 'Knowledge check'}>
-      <small className="badge">PUT IT INTO PRACTICE</small>
-      <h2>A flag three services must share</h2>
-      <p>Checkout, billing, and audit must observe the same feature-flag change. Each service currently constructs its own configuration, so a flag flipped in billing never reaches checkout. Which pattern fits best?</p>
-      <div className="answers">
-        {['Singleton', 'Prototype', 'Factory Method'].map(choice => <button key={choice} className={answer === choice ? 'chosen' : ''} onClick={() => setAnswer(choice)}>{choice}<span>→</span></button>)}
-      </div>
-      {answer && <div className="feedback" role="status">{answer === 'Singleton'
-        ? 'Correct. One configuration is created, and every service receives that object, so the flag change is shared. The trade-off is global mutable state, which is harder to replace in a test.'
-        : answer === 'Prototype'
-          ? 'Try again. Prototype copies an existing object. Those copies would diverge when the flag changes.'
-          : 'Try again. Factory Method specializes creation and can return a new object on each call. It does not by itself keep a single shared instance.'}</div>}
-      <h2>Your quick revision card</h2>
-      <div className="revision">
-        <b>One instance. One door in.</b>
-        <p>Intent: ensure a class has only one instance, with a global point of access.</p>
-        <p>Problem: separate constructions drift apart.</p>
-        <p>Solution: private constructor, one stored instance, static access.</p>
-        <p>Java example: Runtime.getRuntime(), or an enum with one constant.</p>
-        <p>Trade-off: shared mutable state is hard to replace in tests.</p>
-        <p>Commonly confused with: Factory Method, which creates objects rather than limiting how many exist.</p>
-      </div>
-    </article>
+    <article hidden={tab !== 'Java implementation'}>
+      <h2>One constructor call. Many readers.</h2>
+      <p>Save this complete example as {form === 'enum' ? 'AppConfig.java' : 'ConfigDemo.java'}. The client follows the services and region in the playground. Stepping through the trace highlights the matching lines. A nested holder initializes safely on first use; a hand-rolled double-checked lock is easy to publish before construction finishes.</p>
+      <pre><code>{source.map((line, index) => <span key={index} className={current && line.focus === current.focus ? 'highlight' : ''}>{line.text}{'\n'}</span>)}</code></pre>
+      </article>
   </>
 }
+
+

@@ -74,9 +74,7 @@ Use a modern engineering documentation aesthetic with interactive playgrounds.
 
 - Home
 - Design Patterns
-- Pattern Comparison Lab
 - Practice
-- Bookmarks
 - Learning Progress
 - Search
 - Light/Dark Mode
@@ -732,8 +730,8 @@ Implement the Decorator pattern completely, including:
 - Dynamic object composition.
 - Java code generation.
 - Execution trace.
-- Knowledge check.
-- Quick revision card.
+- A standalone Practice page, opened from the main navigation, containing the Decorator and Singleton scenario questions in randomized order with immediate answer feedback.
+- Real-world Java examples in the Concept tab.
 
 Use this implementation to validate the overall architecture.
 
