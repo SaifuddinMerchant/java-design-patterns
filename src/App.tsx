@@ -1,9 +1,113 @@
 import { useState } from 'react'
 import { CoffeeLab } from './CoffeeLab'
-const groups = [ ['Creational','Singleton','Factory Method','Abstract Factory','Builder','Prototype'], ['Structural','Adapter','Bridge','Composite','Decorator','Facade','Flyweight','Proxy'], ['Behavioral','Chain of Responsibility','Command','Interpreter','Iterator','Mediator','Memento','Observer','State','Strategy','Template Method','Visitor'] ]
-export default function App() {
- const [dark,D]=useState(false), [search,S]=useState(''), [tab,T]=useState('Playground'), [menu,M]=useState(false)
- const tabs=['Playground','The concept','Java implementation','Knowledge check']
- return <div className={dark?'app dark':'app'}><a className="skip" href="#main">Skip to content</a><header><a className="brand" href="#main"><b className="logo">p↗</b>pattern<span>lab</span><small>JAVA</small></a><nav aria-label="Main navigation"><a href="#main">Design patterns</a>{['Comparison lab','Practice','Bookmarks'].map(x=><button disabled key={x}>{x}</button>)}</nav><div className="header-end"><span>A little theory. A lot of doing.</span><button onClick={()=>D(!dark)} aria-label="Toggle color theme">{dark?'☀':'☾'}</button><button className="menu" onClick={()=>M(!menu)} aria-label="Toggle navigation" aria-expanded={menu}>☰</button></div></header><div className="layout"><aside className={'sidebar '+(menu?'open':'')} aria-label="Pattern navigation"><div className="eyelabel">THE PATTERN LIBRARY <span>23</span></div><label className="search">⌕ <input placeholder="Find a pattern…" aria-label="Find a pattern" value={search} onChange={e=>S(e.target.value)}/><kbd>/</kbd></label>{groups.map(([category,...patterns])=><details open key={category}><summary><span>{category==='Creational'?'◇':category==='Structural'?'▧':'⌁'} &nbsp; {category}</span><small>{patterns.length} &nbsp;⌄</small></summary>{patterns.filter(x=>x.toLowerCase().includes(search.toLowerCase())).map(x=><button disabled={x!=='Decorator'} className={'pattern '+(x==='Decorator'?'active':'')} key={x} aria-current={x==='Decorator'?'page':undefined} onClick={()=>{T('Playground');M(false)}}><i/>{x}{x==='Decorator'&&<span>●</span>}</button>)}</details>)}{search&&!groups.some(g=>g.slice(1).some(x=>x.toLowerCase().includes(search.toLowerCase())))&&<p>No matching patterns.</p>}<div className="sidebar-card"><span>✧</span><b>Learn by building.</b><p>Small experiments.<br/>Lasting mental models.</p><small>1 of 23 labs available</small></div></aside><main id="main"><div className="breadcrumb">Design patterns <span>/</span> Structural <span>/</span> <b>Decorator</b></div><div className="title-row"><div><div className="meta"><b>STRUCTURAL</b><span>◷ 12 min</span><span>Intermediate</span></div><h1>Decorator<span>.</span></h1><p className="intro">Add new behavior by wrapping objects.<br/>Keep the original beautifully simple.</p></div><div className="number">09 <small>/ 23</small></div></div><div className="hook"><span>✧</span><p><b>The mental model</b> Wrap it, don’t subclass it.</p><small>COMPOSITION OVER INHERITANCE</small></div><div className="tabs" role="tablist" aria-label="Lesson sections">{tabs.map((x,i)=><button role="tab" id={'tab'+i} aria-controls="panel" aria-selected={tab===x} className={tab===x?'active':''} key={x} onClick={()=>T(x)}><small>0{i+1}</small>{x}</button>)}</div><div role="tabpanel" id="panel" aria-labelledby={'tab'+tabs.indexOf(tab)}><CoffeeLab tab={tab}/></div><footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer></main><aside className="rightbar"><div className="eyelabel">IN THIS LESSON</div>{tabs.map((x,i)=><button key={x} onClick={()=>T(x)} className={tab===x?'active':''}><small>0{i+1}</small>{x}</button>)}<div className="big-idea"><small>THE BIG IDEA</small><h3>More behavior.<br/>Same interface.</h3><p>Each wrapper adds something new, without changing what’s inside.</p><div className="mini">Decorator<br/>↓<br/>Decorator<br/>↓<br/>Component</div></div><div className="related"><div className="eyelabel">CONNECT THE DOTS</div><p>Proxy <small>Access control</small></p><p>Composite <small>Object hierarchies</small></p><small>Related labs coming soon</small></div></aside></div></div>
-}
+import { SingletonLab } from './SingletonLab'
 
+const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
+const available = new Set(['Singleton', 'Decorator'])
+const tabs = ['Playground', 'The concept', 'Java implementation', 'Knowledge check']
+const lessons = {
+  Singleton: {
+    crumb: 'Creational',
+    meta: 'CREATIONAL',
+    time: '10 min',
+    level: 'Foundational',
+    number: '01',
+    intro: ['One shared instance.', 'Every client reaches the same object.'],
+    hook: 'One instance. One door in.',
+    principle: 'CONTROLLED CREATION',
+    idea: ['One object.', 'Many clients.'],
+    ideaBody: 'Construction happens once. Later calls return that same instance.',
+    mini: ['Client', '↓', 'getInstance()', '↓', 'Single instance'],
+    related: [['Factory Method', 'Creates many products'], ['Prototype', 'Copies an existing object']],
+  },
+  Decorator: {
+    crumb: 'Structural',
+    meta: 'STRUCTURAL',
+    time: '12 min',
+    level: 'Intermediate',
+    number: '09',
+    intro: ['Add new behavior by wrapping objects.', 'Keep the original beautifully simple.'],
+    hook: 'Wrap it, don’t subclass it.',
+    principle: 'COMPOSITION OVER INHERITANCE',
+    idea: ['More behavior.', 'Same interface.'],
+    ideaBody: 'Each wrapper adds something new, without changing what’s inside.',
+    mini: ['Decorator', '↓', 'Decorator', '↓', 'Component'],
+    related: [['Proxy', 'Access control'], ['Composite', 'Object hierarchies']],
+  },
+} as const
+
+type PatternName = keyof typeof lessons
+
+export default function App() {
+  const [dark, setDark] = useState(false)
+  const [search, setSearch] = useState('')
+  const [tab, setTab] = useState('Playground')
+  const [menu, setMenu] = useState(false)
+  const [pattern, setPattern] = useState<PatternName>('Decorator')
+  const lesson = lessons[pattern]
+  const choose = (next: PatternName) => {
+    setPattern(next)
+    setTab('Playground')
+    setMenu(false)
+  }
+  const noMatches = search && !groups.some(group => group.slice(1).some(name => name.toLowerCase().includes(search.toLowerCase())))
+
+  return <div className={dark ? 'app dark' : 'app'}>
+    <a className="skip" href="#main">Skip to content</a>
+    <header>
+      <a className="brand" href="#main"><b className="logo">p↗</b>pattern<span>lab</span><small>JAVA</small></a>
+      <nav aria-label="Main navigation"><a href="#main">Design patterns</a>{['Comparison lab', 'Practice', 'Bookmarks'].map(item => <button disabled key={item}>{item}</button>)}</nav>
+      <div className="header-end">
+        <span>A little theory. A lot of doing.</span>
+        <button onClick={() => setDark(!dark)} aria-label="Toggle color theme">{dark ? '☀' : '☾'}</button>
+        <button className="menu" onClick={() => setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}>☰</button>
+      </div>
+    </header>
+    <div className="layout">
+      <aside className={'sidebar ' + (menu ? 'open' : '')} aria-label="Pattern navigation">
+        <div className="eyelabel">THE PATTERN LIBRARY <span>23</span></div>
+        <label className="search">⌕ <input placeholder="Find a pattern…" aria-label="Find a pattern" value={search} onChange={event => setSearch(event.target.value)} /><kbd>/</kbd></label>
+        {groups.map(([category, ...patterns]) => <details open key={category}>
+          <summary><span>{category === 'Creational' ? '◇' : category === 'Structural' ? '▧' : '⌁'} &nbsp; {category}</span><small>{patterns.length} &nbsp;⌄</small></summary>
+          {patterns.filter(name => name.toLowerCase().includes(search.toLowerCase())).map(name => <button disabled={!available.has(name)} className={'pattern ' + (pattern === name ? 'active' : '')} key={name} aria-current={pattern === name ? 'page' : undefined} onClick={() => choose(name as PatternName)}><i />{name}{available.has(name) && <span>●</span>}</button>)}
+        </details>)}
+        {noMatches && <p>No matching patterns.</p>}
+        <div className="sidebar-card"><span>✧</span><b>Learn by building.</b><p>Small experiments.<br />Lasting mental models.</p><small>2 of 23 labs available</small></div>
+      </aside>
+      <main id="main">
+        <div className="breadcrumb">Design patterns <span>/</span> {lesson.crumb} <span>/</span> <b>{pattern}</b></div>
+        <div className="title-row">
+          <div>
+            <div className="meta"><b>{lesson.meta}</b><span>◷ {lesson.time}</span><span>{lesson.level}</span></div>
+            <h1>{pattern}<span>.</span></h1>
+            <p className="intro">{lesson.intro[0]}<br />{lesson.intro[1]}</p>
+          </div>
+          <div className="number">{lesson.number} <small>/ 23</small></div>
+        </div>
+        <div className="hook"><span>✧</span><p><b>The mental model</b> {lesson.hook}</p><small>{lesson.principle}</small></div>
+        <div className="tabs" role="tablist" aria-label="Lesson sections">
+          {tabs.map((item, index) => <button role="tab" id={'tab' + index} aria-controls="panel" aria-selected={tab === item} className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}><small>0{index + 1}</small>{item}</button>)}
+        </div>
+        <div role="tabpanel" id="panel" aria-labelledby={'tab' + tabs.indexOf(tab)}>
+          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : <SingletonLab tab={tab} />}
+        </div>
+        <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
+      </main>
+      <aside className="rightbar">
+        <div className="eyelabel">IN THIS LESSON</div>
+        {tabs.map((item, index) => <button key={item} onClick={() => setTab(item)} className={tab === item ? 'active' : ''}><small>0{index + 1}</small>{item}</button>)}
+        <div className="big-idea">
+          <small>THE BIG IDEA</small>
+          <h3>{lesson.idea[0]}<br />{lesson.idea[1]}</h3>
+          <p>{lesson.ideaBody}</p>
+          <div className="mini">{lesson.mini.map((line, index) => <span key={index}>{line}{index < lesson.mini.length - 1 && <br />}</span>)}</div>
+        </div>
+        <div className="related">
+          <div className="eyelabel">CONNECT THE DOTS</div>
+          {lesson.related.map(([name, detail]) => <p key={name}>{name} <small>{detail}</small></p>)}
+          <small>Related labs coming soon</small>
+        </div>
+      </aside>
+    </div>
+  </div>
+}
