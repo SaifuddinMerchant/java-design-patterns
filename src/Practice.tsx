@@ -37,7 +37,21 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
       Decorator: 'Try again. Decorator wraps an existing object to add behavior. Here the need is assembling a new configured object, not layering responsibilities.',
     },
   },
+  {
+    id: 'bridge',
+    title: 'Remotes that should not multiply per device',
+    prompt: 'You are designing controls for TVs and radios. Basic and advanced remotes should both work with every device, and a new mute feature on the advanced remote must not force changes to the device classes. Abstraction and implementation should grow independently through a shared device API. Which pattern fits best?',
+    choices: ['Bridge', 'Adapter', 'Decorator'],
+    answer: 'Bridge',
+    feedback: {
+      Bridge: 'Correct. Bridge keeps remotes and devices in separate hierarchies linked by a shared implementor API, so either side can vary independently—mute can reuse setVolume(0) without a device-specific mute method.',
+      Adapter: 'Try again. Adapter repairs incompatible interfaces after the fact. Here the need is a designed dual hierarchy so remotes and devices extend independently.',
+      Decorator: 'Try again. Decorator stacks wrappers to add responsibilities on one object. This scenario needs two hierarchies—controls and devices—linked through a shared API.',
+    },
+  },
 ]
+
+export const practiceQuestionCount = questions.length
 
 function shuffledQuestions() {
   return [...questions].sort(() => Math.random() - 0.5)
