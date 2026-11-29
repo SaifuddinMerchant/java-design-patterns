@@ -61,6 +61,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
       'Factory Method': 'Try again. Factory Method specializes which product to create. It does not define sequential traversal of a collection.',
     },
   },
+  {
+    id: 'mediator',
+    title: 'Planes that must not radio each other',
+    prompt: 'Three aircraft need to share one runway with a short landing queue. Each plane should request landing without knowing the others exist. Grant, queue, deny, and promote decisions must live in one place so adding a fourth plane does not wire new peer-to-peer links. Which pattern fits best?',
+    choices: ['Mediator', 'Observer', 'Facade'],
+    answer: 'Mediator',
+    feedback: {
+      Mediator: 'Correct. Interaction logic lives in a central coordinator so colleagues stay decoupled—planes talk only to the tower, which grants, queues, denies, or promotes.',
+      Observer: 'Try again. Observer broadcasts state changes to many listeners. Here the need is directed coordination decisions among peers, not fan-out notify.',
+      Facade: 'Try again. Facade simplifies a subsystem for an outside client. Here peers must coordinate with each other through a central object, not hide a subsystem behind one entry point.',
+    },
+  },
 ]
 
 export const practiceQuestionCount = questions.length
