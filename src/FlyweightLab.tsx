@@ -205,7 +205,7 @@ String y = "oak";
     </article>
     <article hidden={tab !== 'Java implementation'}>
       <h2>Minimal Flyweight for a forest grid</h2>
-      <p>Save this complete example as FlyweightDemo.java. The factory cache and <code>plantTree</code> calls mirror your current playground plantings—shared types stay at most Oak and Pine.</p>
+      <p>Save this complete example as FlyweightDemo.java. <code>Species</code> owns appearance; the factory caches <code>TreeType</code> by enum. Plantings mirror the playground—shared types stay at most Oak and Pine.</p>
       <pre><code>{source.split('\n').map((line, index) => <span key={index}>{line}{'\n'}</span>)}</code></pre>
     </article>
   </>

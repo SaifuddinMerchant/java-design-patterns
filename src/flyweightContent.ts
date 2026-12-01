@@ -123,10 +123,14 @@ export function resetForest(): { plantings: Planting[]; cache: TreeTypeId[]; mes
 }
 
 export const participants = [
-  ['Flyweight', 'TreeType', 'Intrinsic shared state: name, color, and texture for Oak or Pine.'],
-  ['Factory', 'TreeFactory', 'Creates a TreeType once, then returns the cached flyweight on later requests.'],
+  ['Flyweight', 'TreeType', 'Intrinsic shared state copied from Species: name, color, and texture.'],
+  ['Factory', 'TreeFactory', 'Creates a TreeType once per Species, then returns the cached flyweight.'],
   ['Context', 'Tree / Forest', 'Extrinsic state: grid position. Many plantings point at few TreeTypes.'],
 ] as const
+
+function speciesEnum(typeId: TreeTypeId): string {
+  return typeId === 'oak' ? 'Species.OAK' : 'Species.PINE'
+}
 
 export function livePlantUsage(plantings: Planting[], cache: TreeTypeId[], lastMessage: string): string {
   const lines = [
@@ -141,13 +145,12 @@ export function livePlantUsage(plantings: Planting[], cache: TreeTypeId[], lastM
   }
 
   for (const planting of plantings) {
-    const meta = treeTypeMeta(planting.typeId)
-    lines.push(`forest.plantTree(${planting.row}, ${planting.col}, "${meta.label}", factory);`)
+    lines.push(`forest.plantTree(${planting.row}, ${planting.col}, ${speciesEnum(planting.typeId)}, factory);`)
   }
 
   lines.push(`// planted=${plantings.length}, sharedTypes=${cache.length}`)
   if (cache.length > 0) {
-    lines.push(`// cache: ${cache.map(id => treeTypeMeta(id).className).join(', ')}`)
+    lines.push(`// cache: ${cache.map(id => speciesEnum(id)).join(', ')}`)
   }
   return lines.join('\n')
 }
@@ -159,18 +162,33 @@ export function javaSource(plantings: Planting[], cache: TreeTypeId[]): string {
       '        System.out.println(forest.size() + " trees, " + factory.cacheSize() + " types");',
     ]
     : [
-      ...plantings.map(planting => {
-        const meta = treeTypeMeta(planting.typeId)
-        return `        forest.plantTree(${planting.row}, ${planting.col}, "${meta.label}", factory);`
-      }),
+      ...plantings.map(planting =>
+        `        forest.plantTree(${planting.row}, ${planting.col}, ${speciesEnum(planting.typeId)}, factory);`,
+      ),
       `        System.out.println(forest.size() + " trees, " + factory.cacheSize() + " types");`,
-      `        // shared: ${cache.length === 0 ? 'none yet' : cache.map(id => treeTypeMeta(id).className).join(', ')}`,
+      `        // shared: ${cache.length === 0 ? 'none yet' : cache.map(id => speciesEnum(id)).join(', ')}`,
     ]
 
   return `import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+
+/** Species catalog: intrinsic appearance lives here, not on Forest. */
+enum Species {
+    OAK("Oak", "#3f6b3a", "broad-leaf"),
+    PINE("Pine", "#2f5a4a", "needles");
+
+    final String name;
+    final String color;
+    final String texture;
+
+    Species(String name, String color, String texture) {
+        this.name = name;
+        this.color = color;
+        this.texture = texture;
+    }
+}
 
 /** Intrinsic state shared across many plantings. */
 class TreeType {
@@ -178,10 +196,10 @@ class TreeType {
     final String color;
     final String texture;
 
-    TreeType(String name, String color, String texture) {
-        this.name = name;
-        this.color = color;
-        this.texture = texture;
+    TreeType(Species species) {
+        this.name = species.name;
+        this.color = species.color;
+        this.texture = species.texture;
     }
 
     void draw(int x, int y) {
@@ -191,16 +209,16 @@ class TreeType {
 
 /** Factory: create once, then cache-hit. */
 class TreeFactory {
-    private final Map<String, TreeType> cache = new HashMap<>();
+    private final Map<Species, TreeType> cache = new EnumMap<>(Species.class);
 
-    TreeType getTreeType(String name, String color, String texture) {
-        TreeType type = cache.get(name);
+    TreeType getTreeType(Species species) {
+        TreeType type = cache.get(species);
         if (type == null) {
-            type = new TreeType(name, color, texture);
-            cache.put(name, type);
-            System.out.println("created " + name);
+            type = new TreeType(species);
+            cache.put(species, type);
+            System.out.println("created " + species.name);
         } else {
-            System.out.println("cache hit " + name);
+            System.out.println("cache hit " + species.name);
         }
         return type;
     }
@@ -226,11 +244,8 @@ class Tree {
 class Forest {
     private final List<Tree> trees = new ArrayList<>();
 
-    void plantTree(int x, int y, String name, TreeFactory factory) {
-        String color = name.equals("Oak") ? "#3f6b3a" : "#2f5a4a";
-        String texture = name.equals("Oak") ? "broad-leaf" : "needles";
-        TreeType type = factory.getTreeType(name, color, texture);
-        trees.add(new Tree(x, y, type));
+    void plantTree(int x, int y, Species species, TreeFactory factory) {
+        trees.add(new Tree(x, y, factory.getTreeType(species)));
     }
 
     int size() { return trees.size(); }
