@@ -6,10 +6,11 @@ import { BridgeLab } from './BridgeLab'
 import { IteratorLab } from './IteratorLab'
 import { MediatorLab } from './MediatorLab'
 import { StrategyLab } from './StrategyLab'
+import { FlyweightLab } from './FlyweightLab'
 import { Practice, practiceQuestionCount } from './Practice'
 
 const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
-const available = new Set(['Singleton', 'Decorator', 'Builder', 'Bridge', 'Iterator', 'Mediator', 'Strategy'])
+const available = new Set(['Singleton', 'Decorator', 'Builder', 'Bridge', 'Flyweight', 'Iterator', 'Mediator', 'Strategy'])
 const tabs = ['Playground', 'The concept', 'Java implementation']
 const lessons = {
   Singleton: {
@@ -63,6 +64,19 @@ const lessons = {
     idea: ['More behavior.', 'Same interface.'],
     ideaBody: 'Each wrapper adds something new, without changing what’s inside.',
     mini: ['Decorator', '↓', 'Decorator', '↓', 'Component'],
+  },
+  Flyweight: {
+    crumb: 'Structural',
+    meta: 'STRUCTURAL',
+    time: '12 min',
+    level: 'Intermediate',
+    number: '11',
+    intro: ['Share intrinsic tree data across many plantings.', 'Keep only position as extrinsic state.'],
+    hook: 'Many contexts. Few shared objects.',
+    principle: 'SHARED INTRINSIC STATE',
+    idea: ['Many trees.', 'Two types.'],
+    ideaBody: 'The factory creates Oak and Pine once. Every planting reuses those TreeTypes by position.',
+    mini: ['Forest', '↓', 'TreeFactory', '↓', 'Shared TreeType'],
   },
   Iterator: {
     crumb: 'Behavioral',
@@ -169,7 +183,7 @@ export default function App() {
           {tabs.map((item, index) => <button role="tab" id={'tab' + index} aria-controls="panel" aria-selected={tab === item} className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}><small>0{index + 1}</small>{item}</button>)}
         </div>
         <div role="tabpanel" id="panel" aria-labelledby={'tab' + tabs.indexOf(tab)}>
-          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Mediator' ? <MediatorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : <SingletonLab tab={tab} />}
+          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Flyweight' ? <FlyweightLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Mediator' ? <MediatorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : <SingletonLab tab={tab} />}
         </div>
         <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </>}
