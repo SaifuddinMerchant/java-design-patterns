@@ -20,6 +20,7 @@ export function StateLab({ tab }: { tab: string }) {
   const source = javaSource(machine)
   const panelTone =
     machine.state === 'SoldOut' ? ' empty' : machine.last?.accepted ? ' active' : ''
+  const hasCoin = machine.state === 'HasCoin'
 
   const onInsert = () => setMachine(current => insertCoin(current))
   const onEject = () => setMachine(current => ejectCoin(current))
@@ -31,7 +32,7 @@ export function StateLab({ tab }: { tab: string }) {
       <div className="section-title">
         <div>
           <h2>Same actions. Different outcomes by state.</h2>
-          <p>Insert, eject, or select. The machine—not you—transitions between Idle, HasCoin, Sold, and SoldOut.</p>
+          <p>Insert, eject, or select. The machine—not you—transitions between Idle, HasCoin, and SoldOut.</p>
         </div>
         <small className="badge">● INTERACTIVE PLAYGROUND</small>
       </div>
@@ -69,15 +70,15 @@ export function StateLab({ tab }: { tab: string }) {
           </div>
           <div className="ingredients">
             <div className="step-label">01 <span>DRIVE THE MACHINE</span></div>
-            <h3>Internal transitions—not client-picked algorithms.</h3>
-            <p>You never install <code>HasCoinState</code> the way Strategy picks Credit Card. Insert and select move the machine through its own states.</p>
+            <h3>Same actions. Outcomes follow the current state.</h3>
+            <p>Insert a coin and the machine enters <code>HasCoinState</code>. From there, eject returns the coin or select dispenses—each concrete state decides the next move.</p>
             <div className="singleton-controls iterator-controls state-controls">
-              <button className="primary" onClick={onInsert}>Insert coin →</button>
-              <button onClick={onEject}>Eject coin</button>
-              <button onClick={onSelect}>Select item</button>
+              <button className={hasCoin ? undefined : 'primary'} onClick={onInsert}>Insert coin →</button>
+              <button className={hasCoin ? 'primary' : undefined} onClick={onEject}>Eject coin</button>
+              <button className={hasCoin ? 'primary' : undefined} onClick={onSelect}>Select item</button>
               <button onClick={onReset}>Reset</button>
             </div>
-            <div className="takeaway"><span>↳</span><div><b>Same method, different behavior</b><p>Idle rejects select; HasCoin accepts it and passes through Sold. SoldOut rejects purchase actions until reset restores stock.</p></div></div>
+            <div className="takeaway"><span>↳</span><div><b>Same method, different behavior</b><p>Idle rejects select; HasCoin accepts it and dispenses into Idle or SoldOut. SoldOut rejects purchase actions until reset restores stock.</p></div></div>
           </div>
         </div>
       </section>
@@ -94,16 +95,15 @@ export function StateLab({ tab }: { tab: string }) {
             {machine.last
               ? <>
                 <div><span>··</span>{machine.last.action} handled by {stateMeta(machine.last.handler).className}</div>
-                {machine.last.viaSold && <div><span>··</span>dispensed through Sold before settling on {machine.state}</div>}
                 <div><span>··</span>{machine.last.message}</div>
               </>
               : <div><span>··</span>Press Insert, Eject, or Select — outcomes depend on {machine.state}</div>}
             <div><span>··</span>stock {machine.stock} · Context → State (machine initiates transitions)</div>
           </div>
-          <div className="controls">
-            <button className="primary" onClick={onInsert}>▶ Insert</button>
-            <button onClick={onEject}>Eject</button>
-            <button onClick={onSelect}>Select</button>
+          <div className={'controls' + (hasCoin ? ' state-has-coin' : '')}>
+            <button className={hasCoin ? undefined : 'primary'} onClick={onInsert}>▶ Insert</button>
+            <button className={hasCoin ? 'primary' : undefined} onClick={onEject}>Eject</button>
+            <button className={hasCoin ? 'primary' : undefined} onClick={onSelect}>Select</button>
             <button onClick={onReset}>Reset</button>
           </div>
         </section>
@@ -113,27 +113,25 @@ export function StateLab({ tab }: { tab: string }) {
       <h2>The problem: flags and switch explosion</h2>
       <p>Without State objects, a vending machine piles up booleans and nested conditionals—<code>hasCoin</code>, <code>soldOut</code>, <code>dispensing</code>—until every action rechecks every flag. Adding a new lifecycle step edits the same giant method again. The State pattern replaces that tangle with one context and concrete states that own the behavior for each action.</p>
       <h3>The analogy</h3>
-      <p>A coin-slot machine answers insert, eject, and select differently depending on where it is in its lifecycle. You do not swap “payment algorithms” from outside; the machine itself moves Idle → HasCoin → Sold → Idle or SoldOut.</p>
+      <p>A coin-slot machine answers insert, eject, and select differently depending on where it is in its lifecycle. After each accepted action, the machine itself moves Idle → HasCoin → Idle or SoldOut.</p>
       <h2>Pattern anatomy</h2>
       <div className="anatomy">{participants.map(([role, name, description]) => <div key={role}><small>{role}</small><b>{name}</b><p>{description}</p></div>)}</div>
       <h3>When to use it</h3>
       <p>Use State when an object’s behavior depends on its lifecycle and the same operations should succeed or fail differently as it transitions—workflow steps, connection phases, UI modes that own their rules.</p>
       <h3>When not to use it</h3>
-      <p>Skip State when there is only one mode, or when the “choices” are client-selected algorithms with no internal transitions. A simple enum switch can be clearer than a state hierarchy for a tiny, stable machine.</p>
-      <h3>State vs. Strategy</h3>
-      <p>Strategy is chosen by the client: you pick Credit Card, then pay. State changes because of internal transitions—the object moves itself after insert or select. In this lab you never “install HasCoin”; the machine enters it after accepting a coin.</p>
-      <h3>State vs. Command</h3>
-      <p>Command encapsulates a request (often for undo, queues, or logging). State encapsulates how the same request is handled in each lifecycle phase. This lab has no undo stack—states are modes, not queued requests.</p>
+      <p>Skip State when there is only one mode, or when a tiny, stable enum switch is clearer than a class per phase. Prefer State objects when each lifecycle step owns enough behavior that a growing switch would become hard to maintain.</p>
+      <h3>Who initiates the change?</h3>
+      <p>Callers keep invoking the same methods—insert, eject, select. The machine updates its current state after an accepted action: a coin moves it to HasCoin; a successful select dispenses and settles on Idle or SoldOut. You never assign the next state from outside.</p>
       <h2>Where you have seen this pattern</h2>
       <h3>Workflow and enum state machines</h3>
       <p>Order pipelines, TCP connection phases, and UI wizards often model lifecycle with enums. Many Java systems keep that as <code>enum</code> + <code>switch</code> rather than a State object per phase—honest recognition matters. Reach for State objects when each phase’s behavior is substantial enough that the switch would otherwise keep growing.</p>
-      <pre>{`enum Phase { IDLE, HAS_COIN, SOLD, SOLD_OUT }
+      <pre>{`enum Phase { IDLE, HAS_COIN, SOLD_OUT }
 
 // Honest note: many codebases stay with switch(phase) for small machines.
 // State objects shine when each phase owns non-trivial insert/eject/select rules.
 switch (phase) {
     case IDLE -> insertMovesToHasCoin();
-    case HAS_COIN -> selectMovesThroughSold();
+    case HAS_COIN -> selectDispensesToIdleOrSoldOut();
     case SOLD_OUT -> rejectPurchaseActions();
 }`}</pre>
     </article>

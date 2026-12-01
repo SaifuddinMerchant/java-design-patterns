@@ -138,12 +138,12 @@ const lessons = {
     time: '12 min',
     level: 'Foundational',
     number: '20',
-    intro: ['Same actions, different outcomes by state.', 'The machine transitions itself—Idle, HasCoin, Sold, SoldOut.'],
+    intro: ['Same actions, different outcomes by state.', 'The machine transitions itself—Idle, HasCoin, SoldOut.'],
     hook: 'Behavior follows internal transitions.',
     principle: 'LIFECYCLE BEHAVIOR',
     idea: ['One context.', 'Changing states.'],
-    ideaBody: 'VendingMachine forwards insert, eject, and select to the current State. Transitions happen inside the machine, not by picking an algorithm.',
-    mini: ['VendingMachine', '↓', 'current State', '↓', 'Idle / HasCoin / Sold / SoldOut'],
+    ideaBody: 'VendingMachine forwards insert, eject, and select to the current State. After each accepted action, the machine updates which concrete state handles the next call.',
+    mini: ['VendingMachine', '↓', 'current State', '↓', 'Idle / HasCoin / SoldOut'],
   },
 } as const
 

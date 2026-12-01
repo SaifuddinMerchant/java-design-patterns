@@ -7,12 +7,7 @@ export const states = [
   {
     id: 'HasCoin',
     className: 'HasCoinState',
-    summary: 'Coin held. Eject returns to Idle; select starts the Sold dispense path.',
-  },
-  {
-    id: 'Sold',
-    className: 'SoldState',
-    summary: 'Brief dispense step after a successful select before Idle or SoldOut.',
+    summary: 'Coin held. Eject returns to Idle; select dispenses and moves to Idle or SoldOut.',
   },
   {
     id: 'SoldOut',
@@ -32,8 +27,6 @@ export type ActionOutcome = {
   accepted: boolean
   handler: StateId
   message: string
-  /** Present when select dispensed through the brief Sold step. */
-  viaSold: boolean
 }
 
 export type MachineSnapshot = {
@@ -63,7 +56,6 @@ export function insertCoin(machine: MachineSnapshot): MachineSnapshot {
         accepted: false,
         handler: 'SoldOut',
         message: 'SoldOut rejected insert — machine is empty',
-        viaSold: false,
       },
     }
   }
@@ -76,7 +68,6 @@ export function insertCoin(machine: MachineSnapshot): MachineSnapshot {
         accepted: false,
         handler: 'HasCoin',
         message: 'HasCoin rejected insert — coin already held',
-        viaSold: false,
       },
     }
   }
@@ -91,7 +82,6 @@ export function insertCoin(machine: MachineSnapshot): MachineSnapshot {
           accepted: false,
           handler: 'Idle',
           message: 'Idle found no stock — moved to SoldOut and rejected insert',
-          viaSold: false,
         },
       }
     }
@@ -103,7 +93,6 @@ export function insertCoin(machine: MachineSnapshot): MachineSnapshot {
         accepted: true,
         handler: 'Idle',
         message: 'Idle accepted coin → HasCoin',
-        viaSold: false,
       },
     }
   }
@@ -115,7 +104,6 @@ export function insertCoin(machine: MachineSnapshot): MachineSnapshot {
       accepted: false,
       handler: machine.state,
       message: `${machine.state} rejected insert`,
-      viaSold: false,
     },
   }
 }
@@ -130,7 +118,6 @@ export function ejectCoin(machine: MachineSnapshot): MachineSnapshot {
         accepted: true,
         handler: 'HasCoin',
         message: 'HasCoin ejected coin → Idle (no dispense)',
-        viaSold: false,
       },
     }
   }
@@ -143,7 +130,6 @@ export function ejectCoin(machine: MachineSnapshot): MachineSnapshot {
         accepted: false,
         handler: 'SoldOut',
         message: 'SoldOut rejected eject — no coin to return',
-        viaSold: false,
       },
     }
   }
@@ -155,7 +141,6 @@ export function ejectCoin(machine: MachineSnapshot): MachineSnapshot {
       accepted: false,
       handler: machine.state,
       message: `${machine.state} rejected eject — no coin held`,
-      viaSold: false,
     },
   }
 }
@@ -171,8 +156,7 @@ export function selectItem(machine: MachineSnapshot): MachineSnapshot {
         action: 'select',
         accepted: true,
         handler: 'HasCoin',
-        message: `HasCoin selected → Sold dispensed → ${next} (stock ${Math.max(0, stock)})`,
-        viaSold: true,
+        message: `HasCoin selected → dispensed → ${next} (stock ${Math.max(0, stock)})`,
       },
     }
   }
@@ -185,7 +169,6 @@ export function selectItem(machine: MachineSnapshot): MachineSnapshot {
         accepted: false,
         handler: 'SoldOut',
         message: 'SoldOut rejected select — machine is empty',
-        viaSold: false,
       },
     }
   }
@@ -197,7 +180,6 @@ export function selectItem(machine: MachineSnapshot): MachineSnapshot {
       accepted: false,
       handler: machine.state,
       message: `${machine.state} rejected select — insert a coin first`,
-      viaSold: false,
     },
   }
 }
@@ -211,7 +193,6 @@ export function resetMachine(): MachineSnapshot {
       accepted: true,
       handler: 'Idle',
       message: `Reset → Idle with stock ${INITIAL_STOCK}`,
-      viaSold: false,
     },
   }
 }
@@ -243,8 +224,7 @@ export function liveMachineUsage(machine: MachineSnapshot): string {
           ? 'machine.selectItem()'
           : 'machine.reset()'
 
-  const via = machine.last.viaSold ? ' via Sold' : ''
-  lines.push(`${call}; // ${machine.last.accepted ? 'accepted' : 'rejected'} by ${stateMeta(machine.last.handler).className}${via}`)
+  lines.push(`${call}; // ${machine.last.accepted ? 'accepted' : 'rejected'} by ${stateMeta(machine.last.handler).className}`)
   lines.push(`// → ${machine.last.message}`)
   return lines.join('\n')
 }
@@ -252,7 +232,7 @@ export function liveMachineUsage(machine: MachineSnapshot): string {
 export function javaSource(machine: MachineSnapshot): string {
   const current = stateMeta(machine.state).className
   const lastMirror = machine.last
-    ? `// last action: ${machine.last.action} → ${machine.last.accepted ? 'accepted' : 'rejected'} by ${stateMeta(machine.last.handler).className}${machine.last.viaSold ? ' via Sold' : ''}\n// ${machine.last.message.replace(/"/g, '\\"')}`
+    ? `// last action: ${machine.last.action} → ${machine.last.accepted ? 'accepted' : 'rejected'} by ${stateMeta(machine.last.handler).className}\n// ${machine.last.message.replace(/"/g, '\\"')}`
     : '// last action: (none yet) — drive the playground to update this mirror'
   const demoAction = !machine.last
     ? `        // waiting — try insertCoin / ejectCoin / selectItem in the playground`
@@ -261,7 +241,7 @@ export function javaSource(machine: MachineSnapshot): string {
       : machine.last.action === 'eject'
         ? `        machine.ejectCoin(); // ${machine.last.accepted ? 'accepted' : 'rejected'} by ${stateMeta(machine.last.handler).className}`
         : machine.last.action === 'select'
-          ? `        machine.selectItem(); // ${machine.last.accepted ? 'accepted' : 'rejected'} by ${stateMeta(machine.last.handler).className}${machine.last.viaSold ? ' via Sold' : ''}`
+          ? `        machine.selectItem(); // ${machine.last.accepted ? 'accepted' : 'rejected'} by ${stateMeta(machine.last.handler).className}`
           : `        machine.reset(); // restored Idle with stock ${INITIAL_STOCK}`
 
   return `// Playground mirror → state ${current}, stock ${machine.stock}
@@ -293,15 +273,8 @@ class HasCoinState implements State {
         machine.setState(new IdleState()); // return coin, no dispense
     }
     public void selectItem(VendingMachine machine) {
-        machine.setState(new SoldState()); // HasCoin starts dispense
-        machine.releaseItem();             // Sold → Idle or SoldOut
+        machine.releaseItem(); // dispense, then Idle or SoldOut
     }
-}
-
-class SoldState implements State {
-    public void insertCoin(VendingMachine machine) { /* transient */ }
-    public void ejectCoin(VendingMachine machine) { /* transient */ }
-    public void selectItem(VendingMachine machine) { /* transient */ }
 }
 
 class SoldOutState implements State {

@@ -1,10 +1,10 @@
-# Spec Delta
+# state-pattern Specification
 
 ## Purpose
 
 Delivers an interactive State pattern lesson where learners operate a lean coin-slot vending machine, see the same actions behave differently by current state, and understand behavior that changes through internal transitions.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: State is available in the pattern catalog
 The application SHALL list State as an available behavioral pattern that learners can open from the pattern catalog.
@@ -18,7 +18,7 @@ The application SHALL list State as an available behavioral pattern that learner
 - **THEN** patterns other than the published set remain unavailable for selection
 
 ### Requirement: Coin-slot vending playground
-The State playground SHALL present a vending machine with Idle, HasCoin, Sold, and SoldOut states; let the learner insert a coin, eject a coin, select an item, and reset; show that the same actions succeed or reject based on the current state; and surface which concrete state handled the last action.
+The State playground SHALL present a vending machine with Idle, HasCoin, and SoldOut states; let the learner insert a coin, eject a coin, select an item, and reset; show that the same actions succeed or reject based on the current state; and surface which concrete state handled the last action.
 
 #### Scenario: Insert coin from Idle
 - **WHEN** the learner inserts a coin while the machine is Idle and stock remains
@@ -30,7 +30,7 @@ The State playground SHALL present a vending machine with Idle, HasCoin, Sold, a
 
 #### Scenario: Select dispenses with a coin
 - **WHEN** the learner selects an item while the machine is HasCoin and stock remains
-- **THEN** the machine dispenses, reduces stock, returns to Idle when stock remains, and the lesson shows HasCoin initiated the dispense transition
+- **THEN** the machine dispenses, reduces stock, returns to Idle when stock remains, and the lesson shows HasCoin handled the select
 
 #### Scenario: Eject returns to Idle
 - **WHEN** the learner ejects while the machine is HasCoin
@@ -45,11 +45,11 @@ The State playground SHALL present a vending machine with Idle, HasCoin, Sold, a
 - **THEN** state, stock, and last action outcome return to the initial defaults
 
 ### Requirement: Concept content for State
-The State lesson SHALL explain conditional or flag explosion without State objects, a lean Context/State anatomy, when to use and not use the pattern, a contrast with Strategy, and recognition guidance for workflow or enum state-machine style APIs including that many systems use enums with switches rather than full State objects.
+The State lesson SHALL explain conditional or flag explosion without State objects, a lean Context/State anatomy, when to use and not use the pattern, that the machine initiates its own transitions after accepted actions, and recognition guidance for workflow or enum state-machine style APIs including that many systems use enums with switches rather than full State objects.
 
 #### Scenario: Concept tab covers required teaching points
 - **WHEN** the learner opens The concept tab for State
-- **THEN** the content includes the problem, anatomy, use/non-use guidance, Strategy contrast, and recognition guidance
+- **THEN** the content includes the problem, anatomy, use/non-use guidance, transition ownership, and recognition guidance
 
 ### Requirement: Equivalent Java mirrors the machine state
 The Java implementation tab SHALL show a minimal equivalent Java example whose current state and last action outcome match the learner’s current playground state.

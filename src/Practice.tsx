@@ -112,11 +112,11 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
   {
     id: 'state',
     title: 'A machine whose actions change meaning',
-    prompt: 'A coin-slot vending machine exposes the same insert, eject, and select operations throughout its life. Those calls must succeed or fail differently as the machine moves Idle → HasCoin → Sold → Idle or SoldOut. Callers do not install a behavior up front—the object transitions itself after each accepted action. Which pattern fits best?',
+    prompt: 'A coin-slot vending machine exposes the same insert, eject, and select operations throughout its life. Those calls must succeed or fail differently as the machine moves Idle → HasCoin → Idle or SoldOut. Callers do not install a behavior up front—the object transitions itself after each accepted action. Which pattern fits best?',
     choices: ['State', 'Strategy', 'Command'],
     answer: 'State',
     feedback: {
-      State: 'Correct. State lets the same actions behave differently because the object transitions between concrete states. The machine—not the client—moves from Idle to HasCoin after insert and through Sold after select.',
+      State: 'Correct. State lets the same actions behave differently because the object transitions between concrete states. The machine—not the client—moves from Idle to HasCoin after insert and to Idle or SoldOut after select.',
       Strategy: 'Try again. Strategy is a client-chosen algorithm (pick Credit Card, then pay). Here behavior changes through internal lifecycle transitions, not by installing an algorithm beforehand.',
       Command: 'Try again. Command encapsulates a request—often for undo, queueing, or logging. This scenario needs lifecycle modes that own how insert/eject/select behave, not a queued request object.',
     },
