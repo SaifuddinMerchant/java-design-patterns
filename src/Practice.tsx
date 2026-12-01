@@ -97,6 +97,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
       Command: 'Try again. Command encapsulates a request—often for undo, queueing, or logging. This scenario needs interchangeable how-to-pay algorithms, not a queued request object.',
     },
   },
+  {
+    id: 'flyweight',
+    title: 'A forest map that must not clone every tree',
+    prompt: 'A game world plants thousands of oaks and pines on a grid. Name, color, and texture are identical within each species, but every tree has its own coordinates. Duplicating the heavy texture data per planting wastes memory. Many contexts should share a small set of intrinsic objects while keeping position per planting. Which pattern fits best?',
+    choices: ['Flyweight', 'Singleton', 'Prototype'],
+    answer: 'Flyweight',
+    feedback: {
+      Flyweight: 'Correct. Intrinsic state (species look) is shared through a few TreeType objects while extrinsic state (grid position) stays per context—planted count grows, shared types stay small.',
+      Singleton: 'Try again. Singleton means one instance of a type for everyone. Here you still need many tree contexts; only the heavy shared data should be reused, not collapsed into a single tree.',
+      Prototype: 'Try again. Prototype copies an existing object to make a new one. This scenario needs reuse by reference of intrinsic data, not cloning texture blobs for every planting.',
+    },
+  },
 ]
 
 export const practiceQuestionCount = questions.length
