@@ -49,8 +49,8 @@ const lessons = {
     hook: 'Wrong shape. Right translator.',
     principle: 'INTERFACE TRANSLATION',
     idea: ['Target face.', 'Wrapped adaptee.'],
-    ideaBody: 'TravelAdapter implements Socket and forwards to AmericanPlug. Reject without it; power with it.',
-    mini: ['Client', '↓', 'Socket / Adapter', '↓', 'AmericanPlug'],
+    ideaBody: 'TravelAdapter implements EuropeanSocket and forwards to AmericanPlug. Reject without it; power with it.',
+    mini: ['Client', '↓', 'EuropeanSocket / Adapter', '↓', 'AmericanPlug'],
   },
   Bridge: {
     crumb: 'Structural',

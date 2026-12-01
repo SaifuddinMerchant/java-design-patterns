@@ -78,14 +78,14 @@ export function AdapterLab({ tab }: { tab: string }) {
             <div className="config">
               <small>COLLABORATOR SHAPE</small>
               <b>{attached ? adapterClass.className : adaptee.className}</b>
-              <span>{attached ? `→ ${adaptee.className}` : '≠ Socket'}</span>
+              <span>{attached ? `→ ${adaptee.className}` : '≠ EuropeanSocket'}</span>
             </div>
             <p>{attachmentSummary(attached)}</p>
           </div>
           <div className="ingredients">
             <div className="step-label">01 <span>SEE THE MISMATCH</span></div>
             <h3>Existing APIs that do not fit.</h3>
-            <p>The hotel client calls <code>Socket.providePower()</code>. The American plug only offers <code>output120V()</code>. Without a translator, the attempt is rejected.</p>
+            <p>The hotel client calls <code>EuropeanSocket.providePower()</code>. The American plug only offers <code>output120V()</code>. Without a translator, the attempt is rejected.</p>
             <div className="step-label">02 <span>ATTACH OR DETACH</span></div>
             <div className="singleton-controls adapter-controls">
               <button className={attached ? 'picked' : 'primary'} onClick={attach} disabled={attached} aria-pressed={attached}>
@@ -150,7 +150,7 @@ List<String> titles = Arrays.asList("Harbor", "Aurora", "Copper");`}</pre>
     </article>
     <article hidden={tab !== 'Java implementation'}>
       <h2>Minimal Adapter for a travel power plug</h2>
-      <p>Save this complete example as AdapterDemo.java. Attachment and the last power attempt mirror your current playground state—TravelAdapter implements Socket and forwards to AmericanPlug.</p>
+      <p>Save this complete example as AdapterDemo.java. Attachment and the last power attempt mirror your current playground state—TravelAdapter implements EuropeanSocket and forwards to AmericanPlug.</p>
       <pre><code>{source.split('\n').map((line, index) => <span key={index}>{line}{'\n'}</span>)}</code></pre>
     </article>
   </>

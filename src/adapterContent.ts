@@ -1,6 +1,6 @@
 /** European hotel socket — the Target API the client expects. */
 export const targetApi = {
-  interfaceName: 'Socket',
+  interfaceName: 'EuropeanSocket',
   method: 'providePower()',
   label: 'European socket',
   detail: 'Client expects providePower()',
@@ -18,7 +18,7 @@ export const adaptee = {
 export const adapterClass = {
   className: 'TravelAdapter',
   label: 'Travel adapter',
-  detail: 'Implements Socket, wraps AmericanPlug',
+  detail: 'Implements EuropeanSocket, wraps AmericanPlug',
 } as const
 
 export type PowerOutcome = {
@@ -33,14 +33,14 @@ export function attemptPower(attached: boolean): PowerOutcome {
   if (!attached) {
     return {
       ok: false,
-      message: 'Rejected — AmericanPlug does not satisfy Socket',
-      trace: `socket.providePower() refused: ${adaptee.className}.${adaptee.method} is not the Target API`,
+      message: 'Rejected — AmericanPlug does not satisfy EuropeanSocket',
+      trace: `europeanSocket.providePower() refused: ${adaptee.className}.${adaptee.method} is not the Target API`,
     }
   }
   return {
     ok: true,
     message: 'Powered — TravelAdapter translated the call',
-    trace: `socket.providePower() → ${adapterClass.className}.${targetApi.method} → ${adaptee.className}.${adaptee.method}`,
+    trace: `europeanSocket.providePower() → ${adapterClass.className}.${targetApi.method} → ${adaptee.className}.${adaptee.method}`,
   }
 }
 
@@ -55,8 +55,8 @@ export function liveJava(attached: boolean, outcome: PowerOutcome | null): strin
   if (!attached) {
     const lines = [
       `${adaptee.className} plug = new ${adaptee.className}();`,
-      '// Socket client expects providePower() — plug only has output120V()',
-      '// socket.providePower(); // compile-time / runtime mismatch',
+      '// EuropeanSocket client expects providePower() — plug only has output120V()',
+      '// europeanSocket.providePower(); // compile-time / runtime mismatch',
     ]
     if (outcome && !outcome.ok) {
       lines.push(`// last attempt: ${outcome.message}`)
@@ -67,41 +67,41 @@ export function liveJava(attached: boolean, outcome: PowerOutcome | null): strin
   }
 
   const lines = [
-    `Socket socket = new ${adapterClass.className}(new ${adaptee.className}());`,
+    `EuropeanSocket europeanSocket = new ${adapterClass.className}(new ${adaptee.className}());`,
   ]
   if (outcome?.ok) {
-    lines.push(`socket.providePower(); // → ${outcome.message}`)
+    lines.push(`europeanSocket.providePower(); // → ${outcome.message}`)
   } else if (outcome && !outcome.ok) {
     lines.push('// detached or mismatched — last attempt was rejected')
   } else {
-    lines.push('socket.providePower(); // Target → Adapter → Adaptee')
+    lines.push('europeanSocket.providePower(); // Target → Adapter → Adaptee')
   }
   return lines.join('\n')
 }
 
 export const participants = [
-  ['Target', 'Socket', 'Hotel outlet API the client calls: providePower().'],
+  ['Target', 'EuropeanSocket', 'Hotel outlet API the client calls: providePower().'],
   ['Adaptee', 'AmericanPlug', 'Existing plug with mismatched output120V() API.'],
-  ['Adapter', 'TravelAdapter', 'Implements Socket and translates calls to AmericanPlug.'],
+  ['Adapter', 'TravelAdapter', 'Implements EuropeanSocket and translates calls to AmericanPlug.'],
 ] as const
 
 export function javaSource(attached: boolean, outcome: PowerOutcome | null): string {
   const clientBody = attached
     ? [
-        '        Socket socket = new TravelAdapter(new AmericanPlug());',
+        '        EuropeanSocket europeanSocket = new TravelAdapter(new AmericanPlug());',
         outcome?.ok
-          ? '        socket.providePower(); // powered via translation'
-          : '        socket.providePower(); // Target → Adapter → Adaptee',
+          ? '        europeanSocket.providePower(); // powered via translation'
+          : '        europeanSocket.providePower(); // Target → Adapter → Adaptee',
       ]
     : [
         '        AmericanPlug plug = new AmericanPlug();',
-        '        // plug has no providePower() — hotel Socket rejects the mismatch',
+        '        // plug has no providePower() — hotel EuropeanSocket rejects the mismatch',
         outcome && !outcome.ok
           ? '        // last attempt rejected without an adapter'
-          : '        // attach TravelAdapter before calling Socket',
+          : '        // attach TravelAdapter before calling EuropeanSocket',
       ]
 
-  return `interface Socket {
+  return `interface EuropeanSocket {
     void providePower();
 }
 
@@ -111,7 +111,7 @@ class AmericanPlug {
     }
 }
 
-class TravelAdapter implements Socket {
+class TravelAdapter implements EuropeanSocket {
     private final AmericanPlug plug;
 
     TravelAdapter(AmericanPlug plug) {
