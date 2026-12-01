@@ -38,6 +38,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
     },
   },
   {
+    id: 'adapter',
+    title: 'A legacy SDK that will not fit',
+    prompt: 'Your payment dashboard already calls a ReportExporter with exportCsv(rows). A vendor SDK only offers writeDelimited(data, separator) with a different shape. You must keep the dashboard’s exporter interface and reuse the vendor class without rewriting either side. Which pattern fits best?',
+    choices: ['Adapter', 'Bridge', 'Facade'],
+    answer: 'Adapter',
+    feedback: {
+      Adapter: 'Correct. Adapter implements the expected ReportExporter interface and wraps the vendor SDK, translating exportCsv into writeDelimited so the mismatched API becomes usable after the fact.',
+      Bridge: 'Try again. Bridge designs two hierarchies to grow independently from the start. Here you already have incompatible APIs and need a translator, not a dual-hierarchy plan.',
+      Facade: 'Try again. Facade simplifies a whole subsystem behind one entry point. This scenario needs one interface translated into another—not hiding many collaborators.',
+    },
+  },
+  {
     id: 'bridge',
     title: 'Remotes that should not multiply per device',
     prompt: 'You are designing controls for TVs and radios. Basic and advanced remotes should both work with every device, and a new mute feature on the advanced remote must not force changes to the device classes. Abstraction and implementation should grow independently through a shared device API. Which pattern fits best?',
@@ -83,6 +95,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
       Strategy: 'Correct. Strategy lets interchangeable algorithms (payment methods) be selected through a shared context, so Checkout delegates pay() without changing its own shape when the method swaps.',
       State: 'Try again. State changes behavior because of internal transitions. Here the client chooses the payment algorithm up front; checkout does not flip methods because of its own state machine.',
       Command: 'Try again. Command encapsulates a request—often for undo, queueing, or logging. This scenario needs interchangeable how-to-pay algorithms, not a queued request object.',
+    },
+  },
+  {
+    id: 'flyweight',
+    title: 'A forest map that must not clone every tree',
+    prompt: 'A game world plants thousands of oaks and pines on a grid. Name, color, and texture are identical within each species, but every tree has its own coordinates. Duplicating the heavy texture data per planting wastes memory. Many contexts should share a small set of intrinsic objects while keeping position per planting. Which pattern fits best?',
+    choices: ['Flyweight', 'Singleton', 'Prototype'],
+    answer: 'Flyweight',
+    feedback: {
+      Flyweight: 'Correct. Intrinsic state (species look) is shared through a few TreeType objects while extrinsic state (grid position) stays per context—planted count grows, shared types stay small.',
+      Singleton: 'Try again. Singleton means one instance of a type for everyone. Here you still need many tree contexts; only the heavy shared data should be reused, not collapsed into a single tree.',
+      Prototype: 'Try again. Prototype copies an existing object to make a new one. This scenario needs reuse by reference of intrinsic data, not cloning texture blobs for every planting.',
     },
   },
   {
