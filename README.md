@@ -2,7 +2,7 @@
 
 An interactive learning platform for the 23 Gang of Four design patterns in Java. Learners explore what each pattern solves, how its parts work together, and when to apply it—through explanations, Java examples, and interactive visualizations.
 
-Creational, structural, and behavioral patterns are organized in a shared site shell with filtering and light/dark themes. Available lessons today are Singleton, Builder, Decorator, Bridge (remote/device lab), Flyweight (forest grid lab), Iterator (playlist lab), Mediator (ATC tower lab), and Strategy (payment methods lab); the rest appear in the catalog as upcoming. Published lessons share the same structure (playground, concept, Java implementation) plus scenario practice. Simulations run in TypeScript; Java is shown as the equivalent implementation.
+Creational, structural, and behavioral patterns are organized in a shared site shell with filtering and light/dark themes. Available lessons today are Singleton, Builder, Decorator, Adapter (travel power plug lab), Bridge (remote/device lab), Flyweight (forest grid lab), Iterator (playlist lab), Mediator (ATC tower lab), and Strategy (payment methods lab); the rest appear in the catalog as upcoming. Published lessons share the same structure (playground, concept, Java implementation) plus scenario practice. Simulations run in TypeScript; Java is shown as the equivalent implementation.
 
 ## Run locally
 

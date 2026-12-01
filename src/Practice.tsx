@@ -38,6 +38,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
     },
   },
   {
+    id: 'adapter',
+    title: 'A legacy SDK that will not fit',
+    prompt: 'Your payment dashboard already calls a ReportExporter with exportCsv(rows). A vendor SDK only offers writeDelimited(data, separator) with a different shape. You must keep the dashboard’s exporter interface and reuse the vendor class without rewriting either side. Which pattern fits best?',
+    choices: ['Adapter', 'Bridge', 'Facade'],
+    answer: 'Adapter',
+    feedback: {
+      Adapter: 'Correct. Adapter implements the expected ReportExporter interface and wraps the vendor SDK, translating exportCsv into writeDelimited so the mismatched API becomes usable after the fact.',
+      Bridge: 'Try again. Bridge designs two hierarchies to grow independently from the start. Here you already have incompatible APIs and need a translator, not a dual-hierarchy plan.',
+      Facade: 'Try again. Facade simplifies a whole subsystem behind one entry point. This scenario needs one interface translated into another—not hiding many collaborators.',
+    },
+  },
+  {
     id: 'bridge',
     title: 'Remotes that should not multiply per device',
     prompt: 'You are designing controls for TVs and radios. Basic and advanced remotes should both work with every device, and a new mute feature on the advanced remote must not force changes to the device classes. Abstraction and implementation should grow independently through a shared device API. Which pattern fits best?',
