@@ -7,11 +7,12 @@ import { BridgeLab } from './BridgeLab'
 import { IteratorLab } from './IteratorLab'
 import { MediatorLab } from './MediatorLab'
 import { StrategyLab } from './StrategyLab'
+import { StateLab } from './StateLab'
 import { FlyweightLab } from './FlyweightLab'
 import { Practice, practiceQuestionCount } from './Practice'
 
 const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
-const available = new Set(['Singleton', 'Decorator', 'Builder', 'Adapter', 'Bridge', 'Flyweight', 'Iterator', 'Mediator', 'Strategy'])
+const available = new Set(['Singleton', 'Decorator', 'Builder', 'Adapter', 'Bridge', 'Flyweight', 'Iterator', 'Mediator', 'Strategy', 'State'])
 const tabs = ['Playground', 'The concept', 'Java implementation']
 const lessons = {
   Singleton: {
@@ -131,6 +132,19 @@ const lessons = {
     ideaBody: 'Checkout delegates pay() to the selected PaymentStrategy. Swap card, PayPal, or wallet without rewriting the context.',
     mini: ['Checkout', '↓', 'pay()', '↓', 'Selected strategy'],
   },
+  State: {
+    crumb: 'Behavioral',
+    meta: 'BEHAVIORAL',
+    time: '12 min',
+    level: 'Foundational',
+    number: '20',
+    intro: ['Same actions, different outcomes by state.', 'The machine transitions itself—Idle, HasCoin, SoldOut.'],
+    hook: 'Behavior follows internal transitions.',
+    principle: 'LIFECYCLE BEHAVIOR',
+    idea: ['One context.', 'Changing states.'],
+    ideaBody: 'VendingMachine forwards insert, eject, and select to the current State. After each accepted action, the machine updates which concrete state handles the next call.',
+    mini: ['VendingMachine', '↓', 'current State', '↓', 'Idle / HasCoin / SoldOut'],
+  },
 } as const
 
 type PatternName = keyof typeof lessons
@@ -197,7 +211,7 @@ export default function App() {
           {tabs.map((item, index) => <button role="tab" id={'tab' + index} aria-controls="panel" aria-selected={tab === item} className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}><small>0{index + 1}</small>{item}</button>)}
         </div>
         <div role="tabpanel" id="panel" aria-labelledby={'tab' + tabs.indexOf(tab)}>
-          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Adapter' ? <AdapterLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Flyweight' ? <FlyweightLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Mediator' ? <MediatorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : <SingletonLab tab={tab} />}
+          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Adapter' ? <AdapterLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Flyweight' ? <FlyweightLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Mediator' ? <MediatorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : pattern === 'State' ? <StateLab tab={tab} /> : <SingletonLab tab={tab} />}
         </div>
         <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </>}
