@@ -9,10 +9,11 @@ import { MediatorLab } from './MediatorLab'
 import { StrategyLab } from './StrategyLab'
 import { StateLab } from './StateLab'
 import { FlyweightLab } from './FlyweightLab'
+import { FactoryMethodLab } from './FactoryMethodLab'
 import { Practice, practiceQuestionCount } from './Practice'
 
 const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
-const available = new Set(['Singleton', 'Decorator', 'Builder', 'Adapter', 'Bridge', 'Flyweight', 'Iterator', 'Mediator', 'Strategy', 'State'])
+const available = new Set(['Singleton', 'Factory Method', 'Decorator', 'Builder', 'Adapter', 'Bridge', 'Flyweight', 'Iterator', 'Mediator', 'Strategy', 'State'])
 const tabs = ['Playground', 'The concept', 'Java implementation']
 const lessons = {
   Singleton: {
@@ -27,6 +28,19 @@ const lessons = {
     idea: ['One object.', 'Many clients.'],
     ideaBody: 'Construction happens once. Later calls return that same instance.',
     mini: ['Client', '↓', 'getInstance()', '↓', 'Single instance'],
+  },
+  'Factory Method': {
+    crumb: 'Creational',
+    meta: 'CREATIONAL',
+    time: '12 min',
+    level: 'Foundational',
+    number: '02',
+    intro: ['Let subclasses choose the product.', 'The shared workflow never names a concrete class.'],
+    hook: 'Subclass decides. Client stays the same.',
+    principle: 'OPEN FOR EXTENSION',
+    idea: ['One workflow.', 'Many creators.'],
+    ideaBody: 'Logistics.planDelivery() stays fixed. Each subclass overrides createTransport() to return a Truck, Ship, or Train.',
+    mini: ['Client', '↓', 'planDelivery()', '↓', 'createTransport() → Transport'],
   },
   Builder: {
     crumb: 'Creational',
@@ -211,7 +225,7 @@ export default function App() {
           {tabs.map((item, index) => <button role="tab" id={'tab' + index} aria-controls="panel" aria-selected={tab === item} className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}><small>0{index + 1}</small>{item}</button>)}
         </div>
         <div role="tabpanel" id="panel" aria-labelledby={'tab' + tabs.indexOf(tab)}>
-          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Adapter' ? <AdapterLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Flyweight' ? <FlyweightLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Mediator' ? <MediatorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : pattern === 'State' ? <StateLab tab={tab} /> : <SingletonLab tab={tab} />}
+          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Adapter' ? <AdapterLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Flyweight' ? <FlyweightLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Mediator' ? <MediatorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : pattern === 'State' ? <StateLab tab={tab} /> : pattern === 'Factory Method' ? <FactoryMethodLab tab={tab} /> : <SingletonLab tab={tab} />}
         </div>
         <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </>}

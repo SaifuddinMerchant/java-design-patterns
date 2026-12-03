@@ -26,6 +26,18 @@ const questions: { id: string; title: string; prompt: string; choices: string[];
     },
   },
   {
+    id: 'factory-method',
+    title: 'An editor that opens different document types',
+    prompt: 'A desktop app runs the same open, render, and save workflow for every document. A Word app must create Word documents and a PDF app must create PDF documents. The shared workflow should not branch on document type, and adding a spreadsheet app later should mean a new subclass rather than edits to existing code. Which pattern fits best?',
+    choices: ['Factory Method', 'Builder', 'Abstract Factory'],
+    answer: 'Factory Method',
+    feedback: {
+      'Factory Method': 'Correct. The base application owns the shared workflow and calls an overridable createDocument() step. Each subclass decides which document to create, so new types arrive by extension without branching in the workflow.',
+      Builder: 'Try again. Builder assembles one complex object step by step and ends with build(). Here the need is letting subclasses choose which type of document to create inside a shared workflow.',
+      'Abstract Factory': 'Try again. Abstract Factory creates a family of related products, such as a document, toolbar, and dialog that must match. This scenario needs one product chosen by a subclass, not a coordinated family.',
+    },
+  },
+  {
     id: 'builder',
     title: 'A configurable HTTP client request',
     prompt: 'You need to assemble a complex request with many optional headers, a body, and a timeout. Callers should set only the parts they care about, in any order, and receive a complete immutable object at the end. Which pattern fits best?',
