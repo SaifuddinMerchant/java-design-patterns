@@ -2,6 +2,30 @@ import { useState } from 'react'
 
 const questions: { id: string; title: string; prompt: string; choices: string[]; answer: string; feedback: Record<string, string> }[] = [
   {
+    id: 'memento',
+    title: 'Restore a saved document',
+    prompt: 'A text editor must save versions of its internal document state and restore a chosen version later. The history should store versions without inspecting or changing their contents. Which pattern fits best?',
+    choices: ['Memento', 'Command', 'Observer'],
+    answer: 'Memento',
+    feedback: {
+      Memento: 'Correct. The editor creates and restores snapshots; the caretaker stores them without inspecting their state.',
+      Command: 'Try again. Command packages a request; this scenario focuses on capturing and restoring state. A command can use a memento for undo.',
+      Observer: 'Try again. Observer notifies subscribers of changes; it does not save a prior state for restoration.',
+    },
+  },
+  {
+    id: 'command',
+    title: 'Undoable editor actions',
+    prompt: 'A drawing editor records individual actions so users can undo and redo them without the toolbar knowing how each action changes the drawing. Which pattern fits best?',
+    choices: ['Command', 'Strategy', 'Observer'],
+    answer: 'Command',
+    feedback: {
+      Command: 'Correct. Commands encapsulate requests and undo behavior for a history to invoke.',
+      Strategy: 'Try again. Strategy selects an algorithm; this scenario needs recorded, reversible requests.',
+      Observer: 'Try again. Observer broadcasts changes; it does not encapsulate reversible actions.',
+    },
+  },
+  {
     id: 'decorator',
     title: 'A growing file-reading service',
     prompt: 'You need optional buffering, decompression and logging. New capabilities should compose without changing existing classes, and clients should use the same interface. Which pattern fits best?',

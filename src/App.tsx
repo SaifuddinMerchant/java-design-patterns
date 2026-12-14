@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { CommandLab } from './CommandLab'
+import { MementoLab } from './MementoLab'
 import { CoffeeLab } from './CoffeeLab'
 import { SingletonLab } from './SingletonLab'
 import { BuilderLab } from './BuilderLab'
@@ -13,9 +15,11 @@ import { FactoryMethodLab } from './FactoryMethodLab'
 import { Practice, practiceQuestionCount } from './Practice'
 
 const groups = [['Creational', 'Singleton', 'Factory Method', 'Abstract Factory', 'Builder', 'Prototype'], ['Structural', 'Adapter', 'Bridge', 'Composite', 'Decorator', 'Facade', 'Flyweight', 'Proxy'], ['Behavioral', 'Chain of Responsibility', 'Command', 'Interpreter', 'Iterator', 'Mediator', 'Memento', 'Observer', 'State', 'Strategy', 'Template Method', 'Visitor']]
-const available = new Set(['Singleton', 'Factory Method', 'Decorator', 'Builder', 'Adapter', 'Bridge', 'Flyweight', 'Iterator', 'Mediator', 'Strategy', 'State'])
+const available = new Set(['Singleton', 'Factory Method', 'Decorator', 'Builder', 'Adapter', 'Bridge', 'Flyweight', 'Iterator', 'Mediator', 'Strategy', 'State', 'Command', 'Memento'])
 const tabs = ['Playground', 'The concept', 'Java implementation']
 const lessons = {
+  Memento: { crumb: 'Behavioral', meta: 'BEHAVIORAL', time: '12 min', level: 'Foundational', number: '18', intro: ['Capture an object’s state.', 'Restore it later without exposing its internals.'], hook: 'Save a state. Return to it later.', principle: 'ENCAPSULATED SNAPSHOTS', idea: ['One editor.', 'Many snapshots.'], ideaBody: 'The editor creates snapshots of its text. History stores them and returns one when the user restores it.', mini: ['TextEditor', '↓', 'DocumentSnapshot', '↓', 'SnapshotHistory'] },
+  Command: { crumb: 'Behavioral', meta: 'BEHAVIORAL', time: '12 min', level: 'Foundational', number: '14', intro: ['Turn requests into objects.', 'Keep a history you can undo and redo.'], hook: 'Package the request. Replay it later.', principle: 'ENCAPSULATED REQUESTS', idea: ['One invoker.', 'Many commands.'], ideaBody: 'CommandHistory invokes commands; each command changes the drawing.', mini: ['CommandHistory', '↓', 'Command', '↓', 'Drawing'] },
   Singleton: {
     crumb: 'Creational',
     meta: 'CREATIONAL',
@@ -225,7 +229,7 @@ export default function App() {
           {tabs.map((item, index) => <button role="tab" id={'tab' + index} aria-controls="panel" aria-selected={tab === item} className={tab === item ? 'active' : ''} key={item} onClick={() => setTab(item)}><small>0{index + 1}</small>{item}</button>)}
         </div>
         <div role="tabpanel" id="panel" aria-labelledby={'tab' + tabs.indexOf(tab)}>
-          {pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Adapter' ? <AdapterLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Flyweight' ? <FlyweightLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Mediator' ? <MediatorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : pattern === 'State' ? <StateLab tab={tab} /> : pattern === 'Factory Method' ? <FactoryMethodLab tab={tab} /> : <SingletonLab tab={tab} />}
+          {pattern === 'Memento' ? <MementoLab tab={tab} /> : pattern === 'Command' ? <CommandLab tab={tab} /> : pattern === 'Decorator' ? <CoffeeLab tab={tab} /> : pattern === 'Builder' ? <BuilderLab tab={tab} /> : pattern === 'Adapter' ? <AdapterLab tab={tab} /> : pattern === 'Bridge' ? <BridgeLab tab={tab} /> : pattern === 'Flyweight' ? <FlyweightLab tab={tab} /> : pattern === 'Iterator' ? <IteratorLab tab={tab} /> : pattern === 'Mediator' ? <MediatorLab tab={tab} /> : pattern === 'Strategy' ? <StrategyLab tab={tab} /> : pattern === 'State' ? <StateLab tab={tab} /> : pattern === 'Factory Method' ? <FactoryMethodLab tab={tab} /> : <SingletonLab tab={tab} />}
         </div>
         <footer><span>● &nbsp;Interactive learning, one pattern at a time.</span><small>BUILT FOR CURIOUS DEVELOPERS</small></footer>
         </>}
